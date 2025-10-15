@@ -173,7 +173,7 @@ const Navigation = () => {
           {/* Logo - Fixed spacing */}
           <Link to="/" className="flex items-center space-x-2 group flex-shrink-0">
             <img
-              src={"/public/logo-2.png"}
+              src={"/logo-2.png"}
               alt="The Checklist Co."
               className="h-20 w-20 object-contain transition-transform group-hover:scale-105"
               loading="lazy"
