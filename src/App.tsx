@@ -1,0 +1,54 @@
+import { Toaster } from "@/components/ui/toaster";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Services from "./pages/Services";
+import Contact from "./pages/Contact";
+import ClientPortal from "./pages/ClientPortal";
+import ClientLogin from "./pages/ClientLogin";
+import ClientDashboardNew from "./pages/ClientDashboardNew";
+import ClientTimeline from "./pages/ClientTimeline";
+import ClientDocuments from "./pages/ClientDocuments";
+import ClientBilling from "./pages/ClientBilling";
+import Admin from "./pages/Admin";
+import NotFound from "./pages/NotFound";
+import { ThemeProvider } from "./components/ThemeProvider";
+
+
+
+const queryClient = new QueryClient();
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <ThemeProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/client-portal" element={<ClientPortal />} />
+            <Route path="/client-login" element={<ClientLogin />} />
+            <Route path="/client-dashboard" element={<ClientDashboardNew />} />
+            
+            <Route path="/client-documents" element={<ClientDocuments />} />
+            <Route path="/client-billing" element={<ClientBilling />} />
+            <Route path="/client-timeline/:serviceId" element={<ClientTimeline />} />
+            {/* <Route path="/admin" element={<Admin />} /> */} 
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+        
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </ThemeProvider>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
+
+export default App;
