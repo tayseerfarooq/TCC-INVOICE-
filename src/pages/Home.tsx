@@ -675,12 +675,7 @@ return (
       <div className="container mx-auto relative z-10">
         <div className="max-w-4xl mx-auto text-center space-y-8">
           <div className="inline-block animate-fade-in">
-            <div className="bg-accent/10 border border-accent/30 rounded-full px-6 py-2 backdrop-blur-sm">
-              <span className="text-sm font-medium text-accent flex items-center gap-2">
-                <Sparkles className="h-4 w-4" />
-                Rooted in Southern India | Expanding PAN India
-              </span>
-            </div>
+            
           </div>
           
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight font-display animate-fade-in-up">
