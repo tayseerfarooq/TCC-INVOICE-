@@ -133,6 +133,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Home, Clock, FileText, CreditCard, LogOut, User } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import logo from "@/assets/logo-2.png";
 
 interface ClientPortalLayoutProps {
   children: ReactNode;
@@ -171,11 +172,11 @@ const ClientPortalLayout = ({ children }: ClientPortalLayoutProps) => {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <Link to="/" className="flex items-center space-x-2 group flex-shrink-0">
+            <Link to="/" className="flex items-center space-x-3 group flex-shrink-0">
               <img
-                src={"/src/assets/logo-2.png"}
+                src={logo}
                 alt="The Checklist Co."
-                className="h-14 w-14 object-contain transition-transform group-hover:scale-105"
+                className="h-20 w-20 object-contain transition-transform group-hover:scale-105"
                 loading="lazy"
               />
               <span className="text-lg sm:text-xl font-bold text-primary whitespace-nowrap">

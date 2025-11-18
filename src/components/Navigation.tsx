@@ -151,6 +151,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, X, Moon, Sun } from "lucide-react";
 import { useState } from "react";
 import { useTheme } from "next-themes";
+import logo from "@/assets/logo-2.png";
 
 const Navigation = () => {
   const location = useLocation();
@@ -173,9 +174,9 @@ const Navigation = () => {
           {/* Logo - Fixed spacing */}
           <Link to="/" className="flex items-center space-x-2 group flex-shrink-0">
             <img
-              src={"/logo-2.png"}
+              src={logo}
               alt="The Checklist Co."
-              className="h-20 w-20 object-contain transition-transform group-hover:scale-105"
+              className="h-28 w-28 object-contain transition-transform group-hover:scale-105"
               loading="lazy"
             />
             <span className="text-lg sm:text-xl font-bold text-primary whitespace-nowrap">

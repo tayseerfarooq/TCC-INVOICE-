@@ -103,7 +103,7 @@
 
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin } from "lucide-react";
-import logo from "@/assets/logo-2.png";
+import logo from "@/assets/logo-4.png";
 
 const Footer = () => {
   return (
@@ -111,21 +111,21 @@ const Footer = () => {
       <div className="max-w-[1400px] mx-auto px-6 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand Section */}
-          <div className="space-y-4">
-            <Link to="/" className="flex items-center space-x-2 group flex-shrink-0">
+          <div className="space-y-4 pt-1">
+            <Link
+              to="/"
+              className="inline-flex items-start justify-start group flex-shrink-0"
+            >
               <img
-                src={logo}
-                alt="The Checklist Co."
-                className="h-20 w-20 object-contain transition-transform group-hover:scale-105"
-                loading="lazy"
-              />
-              <span className="text-lg sm:text-xl font-bold text-primary whitespace-nowrap">
-                The CheckList Co.
-              </span>
+  src={logo}
+  alt="The Checklist Co."
+  className="h-52 w-52 object-contain transition-transform group-hover:scale-105"
+  loading="lazy"
+/>
             </Link>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            {/* <p className="text-sm text-muted-foreground leading-relaxed">
               Your compliance partner for every checklist. We simplify regulations and ensure your business stays 100% compliant.
-            </p>
+            </p> */}
           </div>
 
           {/* Quick Links */}
