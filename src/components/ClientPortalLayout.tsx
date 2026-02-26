@@ -134,6 +134,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, X, Home, Clock, FileText, CreditCard, LogOut, User } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import logo from "@/assets/logo-2.png";
+import { clearAuth, getUserInfo, apiFetch } from "@/lib/api";
 
 interface ClientPortalLayoutProps {
   children: ReactNode;
@@ -152,10 +153,11 @@ const ClientPortalLayout = ({ children }: ClientPortalLayoutProps) => {
     { path: "/client-billing", label: "Billing", icon: CreditCard },
   ];
 
-  const handleLogout = () => {
-    localStorage.removeItem("client_token");
-    localStorage.removeItem("client_reference_id");
-    localStorage.removeItem("client_info");
+  const handleLogout = async () => {
+    try {
+      await apiFetch('/auth/logout', { method: 'POST' });
+    } catch { }
+    clearAuth();
     toast({
       title: "Logged out",
       description: "You have been successfully logged out.",
@@ -163,7 +165,7 @@ const ClientPortalLayout = ({ children }: ClientPortalLayoutProps) => {
     navigate("/client-portal");
   };
 
-  const clientInfo = JSON.parse(localStorage.getItem("client_info") || "{}");
+  const userInfo = getUserInfo();
 
   return (
     <div className="min-h-screen bg-background">
@@ -188,7 +190,7 @@ const ClientPortalLayout = ({ children }: ClientPortalLayoutProps) => {
             <div className="flex items-center space-x-4">
               <div className="hidden md:flex items-center space-x-2 text-sm text-muted-foreground">
                 <User className="h-4 w-4" />
-                <span>Welcome, {clientInfo.name || "Client"}</span>
+                <span>Welcome, {userInfo?.name || "Client"}</span>
               </div>
               <Button variant="outline" size="sm" onClick={handleLogout}>
                 <LogOut className="h-4 w-4 mr-2" />
@@ -214,9 +216,8 @@ const ClientPortalLayout = ({ children }: ClientPortalLayoutProps) => {
 
       <div className="flex pt-16">
         {/* Sidebar */}
-        <aside className={`fixed top-16 bottom-0 left-0 z-40 w-64 bg-muted border-r border-border transform transition-transform duration-200 ease-in-out ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        } md:translate-x-0`}>
+        <aside className={`fixed top-16 bottom-0 left-0 z-40 w-64 bg-muted border-r border-border transform transition-transform duration-200 ease-in-out ${sidebarOpen ? "translate-x-0" : "-translate-x-full"
+          } md:translate-x-0`}>
           <div className="flex flex-col h-full pt-6">
             <nav className="flex-1 px-4 space-y-2">
               {navItems.map((item) => {
@@ -227,11 +228,10 @@ const ClientPortalLayout = ({ children }: ClientPortalLayoutProps) => {
                     key={item.path}
                     to={item.path}
                     onClick={() => setSidebarOpen(false)}
-                    className={`flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      isActive
+                    className={`flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${isActive
                         ? "bg-accent text-accent-foreground"
                         : "text-muted-foreground hover:text-foreground hover:bg-accent/10"
-                    }`}
+                      }`}
                   >
                     <Icon className="h-5 w-5" />
                     <span>{item.label}</span>

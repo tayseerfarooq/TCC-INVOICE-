@@ -34,7 +34,7 @@
 
 //       const data = await res.json();
 //       console.log("LOGIN RESPONSE:", data);
-      
+
 
 //       if (!res.ok) {
 //         toast({
@@ -185,12 +185,13 @@ import { Scale, Lock } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import Layout from "@/components/Layout";
+import { API_BASE_URL, setTokens, setUserInfo } from "@/lib/api";
 
 const ClientLogin = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
 
-  const [refId, setRefId] = useState("");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -199,15 +200,13 @@ const ClientLogin = () => {
     setIsLoading(true);
 
     try {
-      const res = await fetch("http://127.0.0.1:9000/api/client/login/", {
+      const res = await fetch(`${API_BASE_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reference_id: refId, password }),
+        body: JSON.stringify({ email, password }),
       });
 
       const data = await res.json();
-      console.log("LOGIN RESPONSE:", data);
-      
 
       if (!res.ok) {
         toast({
@@ -218,18 +217,21 @@ const ClientLogin = () => {
         return;
       }
 
-      // ✅ Save login info
-      localStorage.setItem("client_reference_id", data.client.reference_id);
-localStorage.setItem("client_token", data.token || "");
-localStorage.setItem("client_info", JSON.stringify(data.client));
+      // Save JWT tokens and user info
+      setTokens(data.data.accessToken, data.data.refreshToken);
+      setUserInfo(data.data.user);
 
       toast({
         title: "Login Successful",
-        description: "Welcome back to your client portal.",
+        description: "Welcome back to your portal.",
       });
 
-      // ✅ Redirect
-      navigate("/client-dashboard");
+      // Redirect based on role
+      if (data.data.user.role === "ADMIN") {
+        navigate("/admin");
+      } else {
+        navigate("/client-dashboard");
+      }
     } catch (err) {
       toast({
         title: "Error",
@@ -241,6 +243,7 @@ localStorage.setItem("client_info", JSON.stringify(data.client));
     }
   };
 
+
   return (
     <Layout>
       <section className="pt-32 pb-20 px-4">
@@ -249,34 +252,35 @@ localStorage.setItem("client_info", JSON.stringify(data.client));
             <div className="inline-flex items-center justify-center w-16 h-16 bg-accent rounded-full mb-4">
               <Scale className="h-8 w-8 text-primary" />
             </div>
-            <h1 className="text-4xl font-bold text-primary mb-2">Client Portal</h1>
+            <h1 className="text-4xl font-bold tracking-tight text-primary mb-2">Portal Login</h1>
             <p className="text-muted-foreground">
-              Access your compliance documents and case information securely
+              Sign in to access your platform securely
             </p>
           </div>
 
-          <Card className="border-border">
-            <CardHeader>
-              <CardTitle className="text-center">Client Login</CardTitle>
-              <CardDescription className="text-center">
-                Enter your reference ID and password to access your account
+          <Card className="border-border/50 shadow-xl bg-card/50 backdrop-blur-sm">
+            <CardHeader className="space-y-1 pb-6">
+              <CardTitle className="text-2xl text-center font-semibold tracking-tight">Welcome back</CardTitle>
+              <CardDescription className="text-center text-sm">
+                Enter your credentials to access your account
               </CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleLogin} className="space-y-4">
                 <div>
                   <label
-                    htmlFor="reference_id"
+                    htmlFor="email"
                     className="block text-sm font-medium mb-2 text-foreground"
                   >
-                    Reference ID
+                    Email Address
                   </label>
                   <Input
-                    id="reference_id"
-                    value={refId}
-                    onChange={(e) => setRefId(e.target.value)}
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                     required
-                    placeholder="Enter your reference ID"
+                    placeholder="Enter your email address"
                   />
                 </div>
 
@@ -314,11 +318,11 @@ localStorage.setItem("client_info", JSON.stringify(data.client));
 
                 <Button
                   type="submit"
-                  className="w-full bg-accent hover:bg-accent/90 text-primary font-semibold"
+                  className="w-full h-11 bg-accent hover:bg-accent/90 text-primary font-medium text-base rounded-lg transition-all shadow-sm hover:shadow-md mt-6"
                   disabled={isLoading}
                 >
                   <Lock className="mr-2 h-4 w-4" />
-                  {isLoading ? "Signing In..." : "Sign In"}
+                  {isLoading ? "Authenticating..." : "Sign In"}
                 </Button>
               </form>
             </CardContent>

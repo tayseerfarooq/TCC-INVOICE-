@@ -17,6 +17,15 @@ import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 import { ThemeProvider } from "./components/ThemeProvider";
 
+// Admin pages
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminClients from "./pages/AdminClients";
+import AdminUsers from "./pages/AdminUsers";
+import AdminServices from "./pages/AdminServices";
+import AdminDocuments from "./pages/AdminDocuments";
+import AdminInvoices from "./pages/AdminInvoices";
+import AdminAuditLogs from "./pages/AdminAuditLogs";
+
 
 
 const queryClient = new QueryClient();
@@ -36,13 +45,22 @@ const App = () => (
             <Route path="/client-portal" element={<ClientPortal />} />
             <Route path="/client-login" element={<ClientLogin />} />
             <Route path="/client-dashboard" element={<ClientDashboardNew />} />
-            
+
             <Route path="/client-documents" element={<ClientDocuments />} />
             <Route path="/client-billing" element={<ClientBilling />} />
             <Route path="/client-timeline/:serviceId" element={<ClientTimeline />} />
-            {/* <Route path="/admin" element={<Admin />} /> */} 
+
+            {/* Admin Routes */}
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/clients" element={<AdminClients />} />
+            <Route path="/admin/users" element={<AdminUsers />} />
+            <Route path="/admin/services" element={<AdminServices />} />
+            <Route path="/admin/documents" element={<AdminDocuments />} />
+            <Route path="/admin/invoices" element={<AdminInvoices />} />
+            <Route path="/admin/audit-logs" element={<AdminAuditLogs />} />
+
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-        
+
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

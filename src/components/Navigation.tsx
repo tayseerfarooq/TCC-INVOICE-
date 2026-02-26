@@ -171,35 +171,34 @@ const Navigation = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-          {/* Logo - Fixed spacing */}
-          <Link to="/" className="flex items-center space-x-2 group flex-shrink-0">
+          {/* Logo - Fixed spacing and size */}
+          <Link to="/" className="flex items-center space-x-3 group flex-shrink-0">
             <img
               src={logo}
               alt="The Checklist Co."
-              className="h-28 w-28 object-contain transition-transform group-hover:scale-105"
+              className="h-12 w-auto object-contain transition-transform group-hover:scale-105"
               loading="lazy"
             />
-            <span className="text-lg sm:text-xl font-bold text-primary whitespace-nowrap">
+            <span className="text-lg font-semibold tracking-tight text-primary whitespace-nowrap">
               The Checklist Co.
             </span>
           </Link>
 
-          {/* Desktop Navigation - Better spacing and alignment */}
+          {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-1 xl:space-x-3">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`px-3 py-2 text-sm font-medium transition-colors hover:text-accent rounded-md ${
-                  isActive(link.path) ? "text-accent" : "text-foreground"
-                }`}
+                className={`px-3 py-2 text-sm font-medium transition-colors hover:text-accent rounded-md ${isActive(link.path) ? "text-accent" : "text-muted-foreground"
+                  }`}
               >
                 {link.label}
               </Link>
             ))}
 
             <button
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border hover:bg-muted transition-colors ml-2"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border/50 hover:bg-muted transition-colors ml-2"
               aria-label="Toggle theme"
               onClick={() => setTheme((resolvedTheme === "dark" ? "light" : "dark"))}
             >
@@ -210,21 +209,13 @@ const Navigation = () => {
               )}
             </button>
 
-            <Link to="/client-portal" className="ml-2">
-              <Button variant="outline" size="sm" className="whitespace-nowrap">
-                Client Portal
-              </Button>
-            </Link>
-
-            <a
-              href="http://127.0.0.1:9000/admin/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Button size="sm" className="bg-accent hover:bg-accent/90 text-primary whitespace-nowrap">
-                Admin
-              </Button>
-            </a>
+            <div className="ml-4 pl-4 border-l border-border/50">
+              <Link to="/client-login">
+                <Button className="whitespace-nowrap px-6 rounded-full font-medium shadow-sm transition-all hover:shadow-md">
+                  Login
+                </Button>
+              </Link>
+            </div>
           </div>
 
           {/* Mobile Menu Button */}
@@ -256,36 +247,24 @@ const Navigation = () => {
 
         {/* Mobile Navigation - Improved layout */}
         {isMenuOpen && (
-          <div className="lg:hidden py-4 space-y-3 border-t border-border">
+          <div className="lg:hidden py-4 space-y-3 border-t border-border/50 bg-background/95 backdrop-blur-md">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
                 onClick={() => setIsMenuOpen(false)}
-                className={`block px-3 py-2 text-sm font-medium transition-colors hover:text-accent rounded-md ${
-                  isActive(link.path) ? "text-accent bg-accent/10" : "text-foreground"
-                }`}
+                className={`block px-4 py-3 text-sm font-medium transition-colors hover:bg-muted rounded-md ${isActive(link.path) ? "text-accent bg-accent/5" : "text-foreground"
+                  }`}
               >
                 {link.label}
               </Link>
             ))}
-            <div className="pt-2 space-y-2">
-              <Link to="/client-portal" onClick={() => setIsMenuOpen(false)} className="block">
-                <Button variant="outline" size="sm" className="w-full">
-                  Client Portal
+            <div className="pt-4 px-2 space-y-2 border-t border-border/50">
+              <Link to="/client-login" onClick={() => setIsMenuOpen(false)} className="block">
+                <Button className="w-full rounded-full">
+                  Login
                 </Button>
               </Link>
-              <a
-                href="http://127.0.0.1:9000/admin/"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsMenuOpen(false)}
-                className="block"
-              >
-                <Button size="sm" className="w-full bg-accent hover:bg-accent/90 text-primary">
-                  Admin
-                </Button>
-              </a>
             </div>
           </div>
         )}

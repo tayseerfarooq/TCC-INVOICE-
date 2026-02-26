@@ -4,14 +4,16 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { FileText, Download } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import ClientPortalLayout from "@/components/ClientPortalLayout";
+import { apiFetch, isLoggedIn } from "@/lib/api";
 
 interface Document {
-  id: number;
-  name: string;
+  id: string;
+  title: string;
+  fileName: string;
   category: string;
-  uploaded_date: string;
-  file_size: string;
-  file_url: string;
+  mimeType: string;
+  fileSizeBytes: number;
+  uploadedAt: string;
 }
 
 const ClientDocuments = () => {
@@ -20,36 +22,20 @@ const ClientDocuments = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const referenceId = localStorage.getItem("client_ref");
-    const token = localStorage.getItem("client_token");
-
-    if (!referenceId || !token) {
-      toast({
-        title: "Unauthorized",
-        description: "Please login again to access your documents.",
-        variant: "destructive",
-      });
+    if (!isLoggedIn()) {
       window.location.href = "/client-login";
       return;
     }
-
-    fetchDocuments(referenceId, token);
+    fetchDocuments();
   }, []);
 
-  const fetchDocuments = async (referenceId: string, token: string) => {
+  const fetchDocuments = async () => {
     try {
-      const response = await fetch(
-        `http://127.0.0.1:9000/api/client/${referenceId}/documents/`,
-        {
-          headers: {
-            "X-Client-Token": token,
-          },
-        }
-      );
+      const response = await apiFetch("/documents");
 
       if (response.ok) {
         const data = await response.json();
-        setDocuments(data.documents || []);
+        setDocuments(data.data || []);
       } else {
         toast({
           title: "Error",
@@ -66,6 +52,39 @@ const ClientDocuments = () => {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleDownload = async (docId: string, fileName: string) => {
+    try {
+      const response = await apiFetch(`/documents/${docId}/download`);
+      if (response.ok) {
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        a.click();
+        URL.revokeObjectURL(url);
+      } else {
+        toast({
+          title: "Error",
+          description: "Failed to download document.",
+          variant: "destructive",
+        });
+      }
+    } catch {
+      toast({
+        title: "Error",
+        description: "Unable to download. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const formatFileSize = (bytes: number): string => {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   };
 
   return (
@@ -97,19 +116,17 @@ const ClientDocuments = () => {
                 <TableBody>
                   {documents.map((doc) => (
                     <TableRow key={doc.id}>
-                      <TableCell>{doc.name}</TableCell>
+                      <TableCell>{doc.title}</TableCell>
                       <TableCell>{doc.category || "-"}</TableCell>
-                      <TableCell>{new Date(doc.uploaded_date).toLocaleDateString()}</TableCell>
-                      <TableCell>{doc.file_size}</TableCell>
+                      <TableCell>{new Date(doc.uploadedAt).toLocaleDateString()}</TableCell>
+                      <TableCell>{formatFileSize(doc.fileSizeBytes)}</TableCell>
                       <TableCell>
-                        <a
-                          href={doc.file_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                        <button
+                          onClick={() => handleDownload(doc.id, doc.fileName)}
                           className="flex items-center text-blue-600 hover:underline"
                         >
                           <Download className="h-4 w-4 mr-1" /> Download
-                        </a>
+                        </button>
                       </TableCell>
                     </TableRow>
                   ))}

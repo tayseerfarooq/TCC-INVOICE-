@@ -397,16 +397,16 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-  
+
     try {
-      const res = await fetch("http://127.0.0.1:9000/api/contact/", {
+      const res = await fetch("http://localhost:3000/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
-  
+
       const data = await res.json();
-  
+
       if (res.ok) {
         toast({
           title: "Message Sent!",
@@ -454,11 +454,11 @@ const Contact = () => {
                 </div>
                 <h3 className="font-semibold mb-2 text-primary">Phone</h3>
                 <a
-  href="tel:+918001234567"
-  className="text-sm text-accent hover:underline cursor-pointer"
->
-  +91 70222 80402
-</a>
+                  href="tel:+918001234567"
+                  className="text-sm text-accent hover:underline cursor-pointer"
+                >
+                  +91 70222 80402
+                </a>
               </CardContent>
             </Card>
 
@@ -469,11 +469,11 @@ const Contact = () => {
                 </div>
                 <h3 className="font-semibold mb-2 text-primary">Email</h3>
                 <a
-  href="mailto:css@thechecklistco.in"
-  className="text-sm text-accent hover:underline cursor-pointer"
->
-  css@thechecklistco.in
-</a>
+                  href="mailto:css@thechecklistco.in"
+                  className="text-sm text-accent hover:underline cursor-pointer"
+                >
+                  css@thechecklistco.in
+                </a>
               </CardContent>
             </Card>
 
