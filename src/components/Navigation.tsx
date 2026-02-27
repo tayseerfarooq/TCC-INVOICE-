@@ -1,162 +1,19 @@
-// import { Link, useLocation } from "react-router-dom";
-// import { Button } from "@/components/ui/button";
-// import { Menu, X, Scale, Moon, Sun } from "lucide-react";
-// import { useState } from "react";
-// import { useTheme } from "next-themes";
-
-// const Navigation = () => {
-//   const location = useLocation();
-//   const [isMenuOpen, setIsMenuOpen] = useState(false);
-//   const { theme, setTheme, resolvedTheme } = useTheme();
-
-//   const navLinks = [
-//     { path: "/", label: "Home" },
-//     { path: "/about", label: "About Us" },
-//     { path: "/services", label: "Practice Areas" },
-//     { path: "/contact", label: "Contact" },
-//   ];
-
-//   const isActive = (path: string) => location.pathname === path;
-
-//   return (
-//     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-//       <div className="container mx-auto px-4">
-//         <div className="flex items-center justify-between h-20">
-//           {/* Logo */}
-//           {/* Logo */}
-// <Link to="/" className="flex items-center space-x-2 group">
-// <img
-//   src={"/src/assets/logo.png"}
-//   alt="The Checklist Co."
-//   className="h-28 w-28 object-contain transition-transform group-hover:scale-105"
-//   loading="lazy"
-// />
-//   <span className="text-xl font-bold text-primary">The Checklist Co.</span>
-// </Link>
-
-
-//           {/* Desktop Navigation */}
-//           <div className="hidden md:flex items-center space-x-3 md:space-x-6">
-//             {navLinks.map((link) => (
-//               <Link
-//                 key={link.path}
-//                 to={link.path}
-//                 className={`text-sm font-medium transition-colors hover:text-accent ${
-//                   isActive(link.path) ? "text-accent" : "text-foreground"
-//                 }`}
-//               >
-//                 {link.label}
-//               </Link>
-//             ))}
-
-//             <button
-//               className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border hover:bg-muted transition-colors"
-//               aria-label="Toggle theme"
-//               onClick={() => setTheme((resolvedTheme === "dark" ? "light" : "dark"))}
-//             >
-//               {resolvedTheme === "dark" ? (
-//                 <Sun className="h-4 w-4" />
-//               ) : (
-//                 <Moon className="h-4 w-4" />
-//               )}
-//             </button>
-
-//             <Link to="/client-portal">
-//               <Button variant="outline" size="sm">
-//                 Client Portal
-//               </Button>
-//             </Link>
-//             {/* ✅ Correct (anchor link — goes directly to Django) */}
-// <a
-//   href="http://127.0.0.1:9000/admin/"
-//   target="_blank"
-//   rel="noopener noreferrer"
-// >
-//   <Button size="sm" className="bg-accent hover:bg-accent/90 text-primary">
-//     Admin
-//   </Button>
-// </a>
-//           </div>
-
-//           {/* Mobile Menu Button */}
-//           <div className="flex items-center gap-2 md:hidden">
-//             <button
-//               className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border hover:bg-muted transition-colors"
-//               aria-label="Toggle theme"
-//               onClick={() => setTheme((resolvedTheme === "dark" ? "light" : "dark"))}
-//             >
-//               {resolvedTheme === "dark" ? (
-//                 <Sun className="h-4 w-4" />
-//               ) : (
-//                 <Moon className="h-4 w-4" />
-//               )}
-//             </button>
-//             <button
-//               className="p-2"
-//               onClick={() => setIsMenuOpen(!isMenuOpen)}
-//               aria-label="Toggle menu"
-//             >
-//               {isMenuOpen ? (
-//                 <X className="h-6 w-6 text-primary" />
-//               ) : (
-//                 <Menu className="h-6 w-6 text-primary" />
-//               )}
-//             </button>
-//           </div>
-//         </div>
-
-//         {/* Mobile Navigation */}
-//         {isMenuOpen && (
-//           <div className="md:hidden py-4 space-y-4 border-t border-border">
-//             {navLinks.map((link) => (
-//               <Link
-//                 key={link.path}
-//                 to={link.path}
-//                 onClick={() => setIsMenuOpen(false)}
-//                 className={`block text-sm font-medium transition-colors hover:text-accent ${
-//                   isActive(link.path) ? "text-accent" : "text-foreground"
-//                 }`}
-//               >
-//                 {link.label}
-//               </Link>
-//             ))}
-//             <Link to="/client-portal" onClick={() => setIsMenuOpen(false)}>
-//               <Button variant="outline" size="sm" className="w-full">
-//                 Client Portal
-//               </Button>
-//             </Link>
-//             <a
-//   href="http://127.0.0.1:9000/admin/"
-//   target="_blank"
-//   rel="noopener noreferrer"
-//   onClick={() => setIsMenuOpen(false)}
-// >
-//   <Button size="sm" className="w-full bg-accent hover:bg-accent/90 text-primary">
-//     Admin
-//   </Button>
-// </a>
-//           </div>
-//         )}
-//       </div>
-//     </nav>
-//   );
-// };
-
-// export default Navigation;
-
-
-
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Moon, Sun } from "lucide-react";
-import { useState } from "react";
+import { Menu, X, Sun, Moon } from "lucide-react";
+import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
 import logo from "@/assets/logo-2.png";
 
 const Navigation = () => {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const navLinks = [
     { path: "/", label: "Home" },
@@ -168,15 +25,15 @@ const Navigation = () => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo - Fixed spacing and size */}
-          <Link to="/" className="flex items-center space-x-3 group flex-shrink-0">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-b border-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-[72px]">
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-3 group flex-shrink-0">
             <img
               src={logo}
               alt="The Checklist Co."
-              className="h-12 w-auto object-contain transition-transform group-hover:scale-105"
+              className="h-10 w-auto object-contain transition-transform group-hover:scale-105"
               loading="lazy"
             />
             <span className="text-lg font-semibold tracking-tight text-primary whitespace-nowrap">
@@ -185,33 +42,35 @@ const Navigation = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-1 xl:space-x-3">
+          <div className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
-                className={`px-3 py-2 text-sm font-medium transition-colors hover:text-accent rounded-md ${isActive(link.path) ? "text-accent" : "text-muted-foreground"
+                className={`relative px-4 py-2 text-sm font-medium transition-colors rounded-md ${isActive(link.path)
+                  ? "text-accent"
+                  : "text-muted-foreground hover:text-foreground"
                   }`}
               >
                 {link.label}
+                {isActive(link.path) && (
+                  <span className="absolute bottom-0 left-4 right-4 h-0.5 bg-accent rounded-full" />
+                )}
               </Link>
             ))}
 
-            <button
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border/50 hover:bg-muted transition-colors ml-2"
-              aria-label="Toggle theme"
-              onClick={() => setTheme((resolvedTheme === "dark" ? "light" : "dark"))}
-            >
-              {resolvedTheme === "dark" ? (
-                <Sun className="h-4 w-4" />
-              ) : (
-                <Moon className="h-4 w-4" />
+            <div className="ml-6 pl-6 border-l border-border flex items-center gap-4">
+              {mounted && (
+                <button
+                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                  className="p-2 rounded-full hover:bg-muted transition-colors flex items-center justify-center text-muted-foreground hover:text-foreground"
+                  aria-label="Toggle theme"
+                >
+                  {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+                </button>
               )}
-            </button>
-
-            <div className="ml-4 pl-4 border-l border-border/50">
               <Link to="/client-login">
-                <Button className="whitespace-nowrap px-6 rounded-full font-medium shadow-sm transition-all hover:shadow-md">
+                <Button className="px-6 rounded-lg font-medium shadow-sm transition-all hover:shadow-md bg-primary hover:bg-primary/90 text-primary-foreground">
                   Login
                 </Button>
               </Link>
@@ -219,49 +78,50 @@ const Navigation = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2 lg:hidden">
-            <button
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border hover:bg-muted transition-colors"
-              aria-label="Toggle theme"
-              onClick={() => setTheme((resolvedTheme === "dark" ? "light" : "dark"))}
-            >
-              {resolvedTheme === "dark" ? (
-                <Sun className="h-4 w-4" />
-              ) : (
-                <Moon className="h-4 w-4" />
-              )}
-            </button>
-            <button
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md hover:bg-muted transition-colors"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label="Toggle menu"
-            >
-              {isMenuOpen ? (
-                <X className="h-6 w-6 text-primary" />
-              ) : (
-                <Menu className="h-6 w-6 text-primary" />
-              )}
-            </button>
-          </div>
+          <button
+            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg hover:bg-muted transition-colors"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label="Toggle menu"
+          >
+            {isMenuOpen ? (
+              <X className="h-5 w-5 text-foreground" />
+            ) : (
+              <Menu className="h-5 w-5 text-foreground" />
+            )}
+          </button>
         </div>
 
-        {/* Mobile Navigation - Improved layout */}
+        {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="lg:hidden py-4 space-y-3 border-t border-border/50 bg-background/95 backdrop-blur-md">
+          <div className="lg:hidden py-4 space-y-1 border-t border-border bg-white dark:bg-slate-950">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
                 onClick={() => setIsMenuOpen(false)}
-                className={`block px-4 py-3 text-sm font-medium transition-colors hover:bg-muted rounded-md ${isActive(link.path) ? "text-accent bg-accent/5" : "text-foreground"
+                className={`block px-4 py-3 text-sm font-medium transition-colors rounded-lg ${isActive(link.path)
+                  ? "text-accent bg-accent/5"
+                  : "text-foreground hover:bg-muted"
                   }`}
               >
                 {link.label}
               </Link>
             ))}
-            <div className="pt-4 px-2 space-y-2 border-t border-border/50">
+            <div className="pt-4 px-4 border-t border-border mt-2 space-y-4">
+              {mounted && (
+                <div className="flex items-center justify-between px-4 py-2 bg-muted/30 rounded-lg">
+                  <span className="text-sm font-medium text-foreground">Theme</span>
+                  <button
+                    onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                    className="p-2 rounded-full hover:bg-muted transition-colors flex items-center justify-center text-foreground bg-background border border-border"
+                    aria-label="Toggle theme"
+                  >
+                    {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                  </button>
+                </div>
+              )}
               <Link to="/client-login" onClick={() => setIsMenuOpen(false)} className="block">
-                <Button className="w-full rounded-full">
+                <Button className="w-full rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground">
                   Login
                 </Button>
               </Link>

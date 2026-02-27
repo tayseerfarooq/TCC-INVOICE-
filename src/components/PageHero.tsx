@@ -5,26 +5,20 @@ interface PageHeroProps {
   subtitle?: string;
   imageUrl?: string;
   kicker?: string;
-  toneStartHsl?: string; // e.g., "220 45% 12%"
-  toneEndHsl?: string;   // e.g., "220 30% 20%"
+  toneStartHsl?: string;
+  toneEndHsl?: string;
 }
 
-const PageHero = ({ title, subtitle, imageUrl, kicker, toneStartHsl, toneEndHsl }: PageHeroProps) => {
-  const style = {
-    ...(toneStartHsl ? ({ ["--hero-gradient-start"]: toneStartHsl } as React.CSSProperties) : {}),
-    ...(toneEndHsl ? ({ ["--hero-gradient-end"]: toneEndHsl } as React.CSSProperties) : {}),
-  };
-
+const PageHero = ({ title, subtitle, imageUrl, kicker }: PageHeroProps) => {
   return (
-    <section className="relative pt-32 pb-16 px-4 overflow-hidden" style={style}>
-      <div className="absolute inset-0 bg-gradient-to-br from-[hsl(var(--hero-gradient-start))] to-[hsl(var(--hero-gradient-end))] opacity-10" />
-      <div className="container mx-auto relative z-10">
+    <section className="relative pt-32 pb-16 px-4 overflow-hidden bg-gradient-to-b from-muted/50 to-background">
+      <div className="max-w-7xl mx-auto relative z-10">
         <div className="grid lg:grid-cols-[1.2fr_1fr] items-center gap-10">
-          <div className="space-y-6">
+          <div className="space-y-5">
             {kicker && (
               <div className="inline-block">
                 <div className="bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5">
-                  <span className="text-xs font-medium text-accent">{kicker}</span>
+                  <span className="text-xs font-semibold text-accent uppercase tracking-wider">{kicker}</span>
                 </div>
               </div>
             )}
@@ -32,7 +26,7 @@ const PageHero = ({ title, subtitle, imageUrl, kicker, toneStartHsl, toneEndHsl 
               {title}
             </h1>
             {subtitle && (
-              <p className="text-lg md:text-xl text-muted-foreground max-w-2xl">
+              <p className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
                 {subtitle}
               </p>
             )}
@@ -40,7 +34,6 @@ const PageHero = ({ title, subtitle, imageUrl, kicker, toneStartHsl, toneEndHsl 
 
           {imageUrl && (
             <div className="relative">
-              <div className="absolute -inset-6 bg-[hsl(var(--gold-glow))] opacity-10 blur-3xl rounded-3xl" />
               <img
                 src={imageUrl}
                 alt=""
@@ -54,4 +47,4 @@ const PageHero = ({ title, subtitle, imageUrl, kicker, toneStartHsl, toneEndHsl 
   );
 };
 
-export default PageHero; 
+export default PageHero;

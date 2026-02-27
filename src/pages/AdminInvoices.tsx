@@ -95,10 +95,10 @@ const AdminInvoices = () => {
     };
 
     const statusColors: Record<string, string> = {
-        PENDING: "bg-yellow-100 text-yellow-800",
-        PAID: "bg-green-100 text-green-800",
-        OVERDUE: "bg-red-100 text-red-800",
-        CANCELLED: "bg-gray-100 text-gray-800",
+        PENDING: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300",
+        PAID: "bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300",
+        OVERDUE: "bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300",
+        CANCELLED: "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200",
     };
 
     return (
@@ -106,7 +106,7 @@ const AdminInvoices = () => {
             <div className="space-y-6">
                 <div className="flex items-center justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold text-primary flex items-center gap-2"><CreditCard className="h-6 w-6" /> Invoice Management</h1>
+                        <h1 className="text-2xl font-bold text-foreground flex items-center gap-2"><CreditCard className="h-6 w-6" /> Invoice Management</h1>
                         <p className="text-muted-foreground text-sm mt-1">{invoices.length} invoices</p>
                     </div>
                     <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>

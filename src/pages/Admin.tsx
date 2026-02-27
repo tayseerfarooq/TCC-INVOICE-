@@ -28,7 +28,7 @@ const Admin = () => {
             <div className="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-full mb-4">
               <Shield className="h-8 w-8 text-primary-foreground" />
             </div>
-            <h1 className="text-4xl font-bold text-primary mb-2">Admin Portal</h1>
+            <h1 className="text-4xl font-bold text-foreground mb-2">Admin Portal</h1>
             <p className="text-muted-foreground">
               Secure access for The Checklist Co. staff only
             </p>
@@ -42,46 +42,46 @@ const Admin = () => {
               </CardDescription>
             </CardHeader>
             <CardContent>
-            <form
-  action="http://127.0.0.1:9000/admin/login/"
-  method="POST"
-  className="space-y-4"
->
-  <div>
-    <label htmlFor="username" className="block text-sm font-medium mb-2 text-foreground">
-      Username
-    </label>
-    <Input
-      id="username"
-      name="username" // ✅ required for Django
-      required
-      placeholder="admin"
-      autoComplete="username"
-    />
-  </div>
+              <form
+                action="http://127.0.0.1:9000/admin/login/"
+                method="POST"
+                className="space-y-4"
+              >
+                <div>
+                  <label htmlFor="username" className="block text-sm font-medium mb-2 text-foreground">
+                    Username
+                  </label>
+                  <Input
+                    id="username"
+                    name="username" // ✅ required for Django
+                    required
+                    placeholder="admin"
+                    autoComplete="username"
+                  />
+                </div>
 
-  <div>
-    <label htmlFor="password" className="block text-sm font-medium mb-2 text-foreground">
-      Password
-    </label>
-    <Input
-      id="password"
-      name="password" // ✅ required for Django
-      type="password"
-      required
-      placeholder="••••••••"
-      autoComplete="current-password"
-    />
-  </div>
+                <div>
+                  <label htmlFor="password" className="block text-sm font-medium mb-2 text-foreground">
+                    Password
+                  </label>
+                  <Input
+                    id="password"
+                    name="password" // ✅ required for Django
+                    type="password"
+                    required
+                    placeholder="••••••••"
+                    autoComplete="current-password"
+                  />
+                </div>
 
-  <Button
-    type="submit"
-    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
-  >
-    <Lock className="mr-2 h-4 w-4" />
-    Sign In to Admin
-  </Button>
-</form>
+                <Button
+                  type="submit"
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold"
+                >
+                  <Lock className="mr-2 h-4 w-4" />
+                  Sign In to Admin
+                </Button>
+              </form>
 
               <div className="mt-6 p-4 bg-muted rounded-lg">
                 <p className="text-sm text-muted-foreground text-center">

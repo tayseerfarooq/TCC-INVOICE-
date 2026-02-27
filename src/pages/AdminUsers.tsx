@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Plus, UserPlus, Shield, User } from "lucide-react";
+import { Plus, UserPlus, Shield, User, KeyRound, Eye, EyeOff, Lock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import AdminLayout from "@/components/AdminLayout";
 import { apiFetch } from "@/lib/api";
@@ -37,6 +37,15 @@ const AdminUsers = () => {
     const [form, setForm] = useState({
         email: "", password: "", name: "", role: "CLIENT" as "ADMIN" | "CLIENT", clientId: "",
     });
+
+    // Password change state
+    const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
+    const [selectedUser, setSelectedUser] = useState<UserAccount | null>(null);
+    const [newPassword, setNewPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
+    const [showNewPassword, setShowNewPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+    const [isChangingPassword, setIsChangingPassword] = useState(false);
 
     useEffect(() => { loadData(); }, []);
 
@@ -88,12 +97,66 @@ const AdminUsers = () => {
         }
     };
 
+    const openPasswordDialog = (user: UserAccount) => {
+        setSelectedUser(user);
+        setNewPassword("");
+        setConfirmPassword("");
+        setShowNewPassword(false);
+        setShowConfirmPassword(false);
+        setPasswordDialogOpen(true);
+    };
+
+    const handlePasswordChange = async (e: React.FormEvent) => {
+        e.preventDefault();
+
+        if (newPassword !== confirmPassword) {
+            toast({ title: "Passwords Don't Match", description: "New password and confirmation must match.", variant: "destructive" });
+            return;
+        }
+
+        if (newPassword.length < 8) {
+            toast({ title: "Password Too Short", description: "Password must be at least 8 characters.", variant: "destructive" });
+            return;
+        }
+
+        setIsChangingPassword(true);
+
+        try {
+            const res = await apiFetch(`/auth/users/${selectedUser!.id}/password`, {
+                method: "PATCH",
+                body: JSON.stringify({ newPassword }),
+            });
+
+            if (res.ok) {
+                const d = await res.json();
+                toast({
+                    title: "Password Reset Successful",
+                    description: d.message || `Password for ${selectedUser!.name} has been changed.`,
+                });
+                setPasswordDialogOpen(false);
+                setNewPassword("");
+                setConfirmPassword("");
+            } else {
+                const d = await res.json();
+                toast({
+                    title: "Error",
+                    description: d.message || "Failed to change password.",
+                    variant: "destructive",
+                });
+            }
+        } catch {
+            toast({ title: "Error", description: "An unexpected error occurred.", variant: "destructive" });
+        } finally {
+            setIsChangingPassword(false);
+        }
+    };
+
     return (
         <AdminLayout>
             <div className="space-y-6">
                 <div className="flex items-center justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold text-primary flex items-center gap-2"><UserPlus className="h-6 w-6" /> User & Account Management</h1>
+                        <h1 className="text-2xl font-bold text-foreground flex items-center gap-2"><UserPlus className="h-6 w-6" /> User & Account Management</h1>
                         <p className="text-muted-foreground text-sm mt-1">Create and manage admin and client login accounts</p>
                     </div>
                     <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
@@ -160,6 +223,7 @@ const AdminUsers = () => {
                                         <TableHead>Linked Client</TableHead>
                                         <TableHead>Status</TableHead>
                                         <TableHead>Created</TableHead>
+                                        <TableHead>Actions</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
@@ -180,6 +244,18 @@ const AdminUsers = () => {
                                                 </Badge>
                                             </TableCell>
                                             <TableCell className="text-sm">{new Date(user.createdAt).toLocaleDateString()}</TableCell>
+                                            <TableCell>
+                                                <Button
+                                                    variant="ghost"
+                                                    size="sm"
+                                                    onClick={() => openPasswordDialog(user)}
+                                                    className="text-amber-600 hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-900/20"
+                                                    title="Reset Password"
+                                                >
+                                                    <KeyRound className="h-4 w-4 mr-1" />
+                                                    <span className="text-xs">Reset Password</span>
+                                                </Button>
+                                            </TableCell>
                                         </TableRow>
                                     ))}
                                 </TableBody>
@@ -187,6 +263,123 @@ const AdminUsers = () => {
                         )}
                     </CardContent>
                 </Card>
+
+                {/* Password Reset Dialog */}
+                <Dialog open={passwordDialogOpen} onOpenChange={setPasswordDialogOpen}>
+                    <DialogContent className="sm:max-w-md">
+                        <DialogHeader>
+                            <DialogTitle className="flex items-center gap-2">
+                                <Lock className="h-5 w-5 text-amber-500" />
+                                Reset User Password
+                            </DialogTitle>
+                            <DialogDescription>
+                                Change the password for <strong>{selectedUser?.name}</strong> ({selectedUser?.email}).
+                                This will log them out of all active sessions.
+                            </DialogDescription>
+                        </DialogHeader>
+
+                        {/* User info summary */}
+                        <div className="rounded-lg border border-border bg-muted/30 p-4 space-y-2">
+                            <div className="flex items-center justify-between">
+                                <span className="text-sm text-muted-foreground">Name</span>
+                                <span className="text-sm font-medium text-foreground">{selectedUser?.name}</span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                                <span className="text-sm text-muted-foreground">Email</span>
+                                <span className="text-sm font-medium text-foreground">{selectedUser?.email}</span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                                <span className="text-sm text-muted-foreground">Role</span>
+                                <Badge variant={selectedUser?.role === "ADMIN" ? "default" : "secondary"} className="flex items-center gap-1 w-fit">
+                                    {selectedUser?.role === "ADMIN" ? <Shield className="h-3 w-3" /> : <User className="h-3 w-3" />}
+                                    {selectedUser?.role}
+                                </Badge>
+                            </div>
+                            {selectedUser?.client && (
+                                <div className="flex items-center justify-between">
+                                    <span className="text-sm text-muted-foreground">Linked Client</span>
+                                    <span className="text-sm font-medium text-foreground">{selectedUser.client.name}</span>
+                                </div>
+                            )}
+                        </div>
+
+                        <form onSubmit={handlePasswordChange} className="space-y-4">
+                            <div>
+                                <label className="block text-sm font-medium mb-1.5">New Password *</label>
+                                <div className="relative">
+                                    <Input
+                                        type={showNewPassword ? "text" : "password"}
+                                        value={newPassword}
+                                        onChange={e => setNewPassword(e.target.value)}
+                                        required
+                                        placeholder="Min 8 characters"
+                                        minLength={8}
+                                        className="pr-10"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowNewPassword(!showNewPassword)}
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                                    >
+                                        {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                                    </button>
+                                </div>
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium mb-1.5">Confirm Password *</label>
+                                <div className="relative">
+                                    <Input
+                                        type={showConfirmPassword ? "text" : "password"}
+                                        value={confirmPassword}
+                                        onChange={e => setConfirmPassword(e.target.value)}
+                                        required
+                                        placeholder="Re-enter the password"
+                                        minLength={8}
+                                        className={`pr-10 ${confirmPassword && newPassword !== confirmPassword ? "border-red-400 focus-visible:ring-red-400" : ""}`}
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                                    >
+                                        {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                                    </button>
+                                </div>
+                                {confirmPassword && newPassword !== confirmPassword && (
+                                    <p className="text-xs text-red-500 mt-1">Passwords do not match</p>
+                                )}
+                            </div>
+
+                            <div className="flex gap-3 pt-2">
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    onClick={() => setPasswordDialogOpen(false)}
+                                    className="flex-1"
+                                >
+                                    Cancel
+                                </Button>
+                                <Button
+                                    type="submit"
+                                    className="flex-1 bg-amber-600 hover:bg-amber-700 text-white"
+                                    disabled={isChangingPassword || !newPassword || !confirmPassword || newPassword !== confirmPassword}
+                                >
+                                    {isChangingPassword ? (
+                                        <>
+                                            <span className="animate-spin mr-2">⏳</span>
+                                            Resetting...
+                                        </>
+                                    ) : (
+                                        <>
+                                            <KeyRound className="h-4 w-4 mr-2" />
+                                            Reset Password
+                                        </>
+                                    )}
+                                </Button>
+                            </div>
+                        </form>
+                    </DialogContent>
+                </Dialog>
             </div>
         </AdminLayout>
     );

@@ -38,31 +38,31 @@ const AdminAuditLogs = () => {
     };
 
     const actionColors: Record<string, string> = {
-        "user.login": "bg-blue-100 text-blue-800",
-        "user.register": "bg-green-100 text-green-800",
-        "user.logout": "bg-gray-100 text-gray-800",
-        "client.create": "bg-emerald-100 text-emerald-800",
-        "client.update": "bg-yellow-100 text-yellow-800",
-        "client.deactivate": "bg-red-100 text-red-800",
-        "service.create": "bg-purple-100 text-purple-800",
-        "service.update": "bg-indigo-100 text-indigo-800",
-        "service.delete": "bg-red-100 text-red-800",
-        "task.create": "bg-cyan-100 text-cyan-800",
-        "task.update": "bg-teal-100 text-teal-800",
-        "task.delete": "bg-orange-100 text-orange-800",
-        "document.upload": "bg-violet-100 text-violet-800",
-        "document.delete": "bg-rose-100 text-rose-800",
-        "invoice.create": "bg-amber-100 text-amber-800",
-        "invoice.update": "bg-lime-100 text-lime-800",
-        "invoice.delete": "bg-red-100 text-red-800",
-        "contact.submit": "bg-sky-100 text-sky-800",
+        "user.login": "bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300",
+        "user.register": "bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300",
+        "user.logout": "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200",
+        "client.create": "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300",
+        "client.update": "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300",
+        "client.deactivate": "bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300",
+        "service.create": "bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300",
+        "service.update": "bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300",
+        "service.delete": "bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300",
+        "task.create": "bg-cyan-100 text-cyan-800 dark:bg-cyan-900/50 dark:text-cyan-300",
+        "task.update": "bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300",
+        "task.delete": "bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-300",
+        "document.upload": "bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-300",
+        "document.delete": "bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300",
+        "invoice.create": "bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300",
+        "invoice.update": "bg-lime-100 text-lime-800 dark:bg-lime-900/50 dark:text-lime-300",
+        "invoice.delete": "bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300",
+        "contact.submit": "bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300",
     };
 
     return (
         <AdminLayout>
             <div className="space-y-6">
                 <div>
-                    <h1 className="text-2xl font-bold text-primary flex items-center gap-2">
+                    <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
                         <ScrollText className="h-6 w-6" /> Audit Logs
                     </h1>
                     <p className="text-muted-foreground text-sm mt-1">

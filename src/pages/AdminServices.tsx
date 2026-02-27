@@ -110,10 +110,10 @@ const AdminServices = () => {
     };
 
     const statusColors: Record<string, string> = {
-        OPEN: "bg-gray-100 text-gray-800",
-        IN_PROGRESS: "bg-blue-100 text-blue-800",
-        COMPLETED: "bg-green-100 text-green-800",
-        ON_HOLD: "bg-yellow-100 text-yellow-800",
+        OPEN: "bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200",
+        IN_PROGRESS: "bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300",
+        COMPLETED: "bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300",
+        ON_HOLD: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300",
     };
 
     return (
@@ -121,7 +121,7 @@ const AdminServices = () => {
             <div className="space-y-6">
                 <div className="flex items-center justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold text-primary flex items-center gap-2"><Briefcase className="h-6 w-6" /> Service Management</h1>
+                        <h1 className="text-2xl font-bold text-foreground flex items-center gap-2"><Briefcase className="h-6 w-6" /> Service Management</h1>
                         <p className="text-muted-foreground text-sm mt-1">{services.length} services</p>
                     </div>
                     <Dialog open={serviceDialogOpen} onOpenChange={setServiceDialogOpen}>

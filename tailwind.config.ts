@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 
 export default {
-  darkMode: ["class"],
+  darkMode: "class",
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
   prefix: "",
   theme: {
@@ -14,8 +14,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Playfair Display', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+        display: ['"Cinzel"', 'serif'],
+        serif: ['"Merriweather"', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -23,6 +24,26 @@ export default {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        /* Custom Bespoke Professional Palette */
+        midnight: {
+          DEFAULT: "hsl(222 47% 11%)",
+          light: "hsl(222 47% 15%)",
+          dark: "hsl(222 47% 7%)",
+        },
+        sand: {
+          DEFAULT: "hsl(39 24% 60%)",
+          light: "hsl(39 24% 80%)",
+          dark: "hsl(39 24% 40%)",
+        },
+        slate: {
+          DEFAULT: "hsl(217 33% 17%)",
+          light: "hsl(217 33% 25%)",
+          dark: "hsl(217 33% 12%)",
+        },
+        charcoal: {
+          DEFAULT: "hsl(222 47% 11%)", // Alias to midnight standard for now, but keeping naming flexible
+          muted: "hsl(215 20.2% 65.1%)",
+        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",

@@ -107,7 +107,7 @@ const AdminDocuments = () => {
             <div className="space-y-6">
                 <div className="flex items-center justify-between">
                     <div>
-                        <h1 className="text-2xl font-bold text-primary flex items-center gap-2"><FolderOpen className="h-6 w-6" /> Document Management</h1>
+                        <h1 className="text-2xl font-bold text-foreground flex items-center gap-2"><FolderOpen className="h-6 w-6" /> Document Management</h1>
                         <p className="text-muted-foreground text-sm mt-1">{documents.length} documents</p>
                     </div>
                     <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>

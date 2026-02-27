@@ -1,806 +1,339 @@
-// const values = [
-//   { icon: Shield, title: "Confidentiality", description: "We safeguard every client's data with absolute discretion and trust" },
-//   { icon: CheckCircle2, title: "Transparency", description: "Clear communication, honest timelines, and complete process visibility" },
-//   { icon: Users, title: "Client-First Approach", description: "Every checklist and solution is personalized to your business needs" },
-// ];import { Link } from "react-router-dom";
-// import { Button } from "@/components/ui/button";
-// import { Card, CardContent } from "@/components/ui/card";
-// import { CheckSquare, Shield, Users, TrendingUp, ArrowRight, CheckCircle2, Building2, Store, Sparkles, Clock, Target } from "lucide-react";
-// import Layout from "@/components/Layout";
-// import { useEffect, useState } from "react";
-// import { Carousel, CarouselApi, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-
-// const Home = () => {
-// const [carouselApi, setCarouselApi] = useState<CarouselApi | null>(null);
-// const [currentIndex, setCurrentIndex] = useState(0);
-// const [isPaused, setIsPaused] = useState(false);
-// const [counters, setCounters] = useState({ startups: 0, clients: 0, departments: 0 });
-// const [hasAnimated, setHasAnimated] = useState(false);
-
-// const stats = [
-//   { value: 700, suffix: "+", label: "Successful Startups", key: "startups" },
-//   { value: 2000, suffix: "+", label: "Client Advisory & Services", key: "clients" },
-//   { value: 50, suffix: "+", label: "Departments Consulting", key: "departments" },
-//   { value: "PAN India", suffix: "", label: "Coverage", key: "coverage" },
-// ];
-
-// // Counter animation effect
-// useEffect(() => {
-//   if (hasAnimated) return;
-
-//   const observer = new IntersectionObserver(
-//     (entries) => {
-//       if (entries[0].isIntersecting) {
-//         setHasAnimated(true);
-
-//         // Animate startups counter
-//         const startupDuration = 2000;
-//         const startupSteps = 60;
-//         const startupIncrement = 700 / startupSteps;
-//         let startupCount = 0;
-
-//         const startupInterval = setInterval(() => {
-//           startupCount += startupIncrement;
-//           if (startupCount >= 700) {
-//             setCounters(prev => ({ ...prev, startups: 700 }));
-//             clearInterval(startupInterval);
-//           } else {
-//             setCounters(prev => ({ ...prev, startups: Math.floor(startupCount) }));
-//           }
-//         }, startupDuration / startupSteps);
-
-//         // Animate clients counter
-//         const clientDuration = 2000;
-//         const clientSteps = 60;
-//         const clientIncrement = 2000 / clientSteps;
-//         let clientCount = 0;
-
-//         const clientInterval = setInterval(() => {
-//           clientCount += clientIncrement;
-//           if (clientCount >= 2000) {
-//             setCounters(prev => ({ ...prev, clients: 2000 }));
-//             clearInterval(clientInterval);
-//           } else {
-//             setCounters(prev => ({ ...prev, clients: Math.floor(clientCount) }));
-//           }
-//         }, clientDuration / clientSteps);
-
-//         // Animate departments counter
-//         const deptDuration = 2000;
-//         const deptSteps = 60;
-//         const deptIncrement = 50 / deptSteps;
-//         let deptCount = 0;
-
-//         const deptInterval = setInterval(() => {
-//           deptCount += deptIncrement;
-//           if (deptCount >= 50) {
-//             setCounters(prev => ({ ...prev, departments: 50 }));
-//             clearInterval(deptInterval);
-//           } else {
-//             setCounters(prev => ({ ...prev, departments: Math.floor(deptCount) }));
-//           }
-//         }, deptDuration / deptSteps);
-//       }
-//     },
-//     { threshold: 0.5 }
-//   );
-
-//   const statsSection = document.getElementById('stats-section');
-//   if (statsSection) {
-//     observer.observe(statsSection);
-//   }
-
-//   return () => {
-//     if (statsSection) {
-//       observer.unobserve(statsSection);
-//     }
-//   };
-// }, [hasAnimated]);
-
-// const whyChoose = [
-//   {
-//     icon: Sparkles,
-//     title: "Personalized Solutions",
-//     description: "Custom checklists tailored to your business structure, industry requirements, and long-term goals",
-//   },
-//   {
-//     icon: Shield,
-//     title: "End-to-End Support",
-//     description: "From registration to annual filings, our expert team handles everything, providing complete peace of mind",
-//   },
-//   {
-//     icon: Target,
-//     title: "Proactive Approach",
-//     description: "Built around your unique business needs, not a generic one-size-fits-all template",
-//   },
-//   {
-//     icon: TrendingUp,
-//     title: "Ownership & Growth",
-//     description: "We take complete ownership, building robust systems that support your sustainable long-term growth",
-//   },
-// ];
-
-// const services = [
-//   {
-//     icon: Building2,
-//     title: "Real Estate Services",
-//     description: "Property registrations, stamp duty compliance, land use approvals, and comprehensive real estate advisory.",
-//   },
-//   {
-//     icon: CheckSquare,
-//     title: "Legal Services",
-//     description: "Comprehensive legal advisory, contract drafting, agreement management, and dispute resolution.",
-//   },
-//   {
-//     icon: Shield,
-//     title: "Compliance Services",
-//     description: "End-to-end regulatory compliance including GST, ITR, factory, establishment, and labor compliance.",
-//   },
-//   {
-//     icon: TrendingUp,
-//     title: "Audit & Financial Services",
-//     description: "Company registrations, accounting services, statutory audits, tax planning, and financial consultancy.",
-//   },
-// ];
-
-// const clients = [
-//   { name: "Amazon", icon: Store },
-//   { name: "Zomato", icon: Store },
-//   { name: "Flipkart", icon: Store },
-//   { name: "Giva", icon: Store },
-// ];
-
-// useEffect(() => {
-//   if (!carouselApi) return;
-//   const onSelect = () => setCurrentIndex(carouselApi.selectedScrollSnap());
-//   carouselApi.on("select", onSelect);
-//   onSelect();
-//   return () => {
-//     carouselApi.off("select", onSelect);
-//   };
-// }, [carouselApi]);
-
-// useEffect(() => {
-//   if (!carouselApi) return;
-//   const interval = setInterval(() => {
-//     if (!isPaused) {
-//       carouselApi.scrollNext();
-//     }
-//   }, 4000);
-//   return () => clearInterval(interval);
-// }, [carouselApi, isPaused]);
-
-// return (
-//   <Layout>
-//     {/* Hero Section */}
-//     <section className="relative pt-32 pb-24 px-4 overflow-hidden">
-//       <div className="absolute inset-0 bg-gradient-to-br from-[hsl(var(--hero-gradient-start))] to-[hsl(var(--hero-gradient-end))] opacity-10" />
-
-//       {/* Animated glow accents */}
-//       <div className="pointer-events-none absolute -top-24 -left-24 h-96 w-96 rounded-full bg-[hsl(var(--gold-glow))] opacity-20 blur-3xl animate-pulse" />
-//       <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-[hsl(var(--gold-glow))] opacity-20 blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
-//       <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-64 w-64 rounded-full bg-[hsl(var(--gold-glow))] opacity-10 blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
-
-//       <div className="container mx-auto relative z-10">
-//         <div className="max-w-4xl mx-auto text-center space-y-8">
-//           <div className="inline-block animate-fade-in">
-//             <div className="bg-accent/10 border border-accent/30 rounded-full px-6 py-2 backdrop-blur-sm">
-//               <span className="text-sm font-medium text-accent flex items-center gap-2">
-//                 <Sparkles className="h-4 w-4" />
-//                 Rooted in Southern India | Expanding PAN India
-//               </span>
-//             </div>
-//           </div>
-
-//           <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight font-display animate-fade-in-up">
-//             <span className="bg-clip-text text-transparent bg-gradient-to-b from-[hsl(var(--foreground))] via-[hsl(var(--foreground))] to-[hsl(var(--accent))]">
-//               The Checklist Co.
-//             </span>
-//             <span className="text-accent block mt-3 text-3xl md:text-4xl lg:text-5xl">Your compliance partner for every checklist</span>
-//           </h1>
-
-//           <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-//             At The Checklist Co., we don't just tick boxes—we simplify your entire compliance journey. 
-//             We transform complex regulations into clear roadmaps, provide expert legal solutions, and ensure your business stays 100% compliant.
-//           </p>
-
-//           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-//             <Link to="/contact">
-//               <Button size="lg" className="bg-accent hover:bg-accent/90 text-primary font-semibold shadow-lg hover:shadow-xl transition-all hover:scale-105">
-//                 Get Started
-//                 <ArrowRight className="ml-2 h-5 w-5" />
-//               </Button>
-//             </Link>
-//             <Link to="/services">
-//               <Button size="lg" variant="outline" className="font-semibold border-2 hover:border-accent hover:text-accent transition-all">
-//                 Our Services
-//               </Button>
-//             </Link>
-//           </div>
-//         </div>
-//       </div>
-//     </section>
-
-//     {/* Stats Section */}
-//     <section id="stats-section" className="py-16 bg-muted/50 backdrop-blur-sm">
-//       <div className="container mx-auto px-4">
-//         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-//           {stats.map((stat, index) => (
-//             <div key={index} className="text-center group hover:scale-105 transition-transform duration-300">
-//               <div className="flex justify-center mb-3">
-//                 <div className="bg-accent/10 p-3 rounded-full group-hover:bg-accent/20 transition-colors">
-//                   {index === 0 && <TrendingUp className="h-6 w-6 text-accent" />}
-//                   {index === 1 && <Users className="h-6 w-6 text-accent" />}
-//                   {index === 2 && <Building2 className="h-6 w-6 text-accent" />}
-//                   {index === 3 && <Target className="h-6 w-6 text-accent" />}
-//                 </div>
-//               </div>
-//               <div className="text-4xl md:text-5xl font-bold text-accent mb-2">
-//                 {stat.key === "coverage" ? stat.value : `${counters[stat.key as keyof typeof counters]}${stat.suffix}`}
-//               </div>
-//               <div className="text-sm md:text-base text-muted-foreground font-medium">{stat.label}</div>
-//             </div>
-//           ))}
-//         </div>
-//       </div>
-//     </section>
-
-//     {/* Who We Are Section */}
-//     <section className="py-24 px-4">
-//       <div className="container mx-auto max-w-5xl">
-//         <div className="text-center mb-16">
-//           <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6">Who We Are</h2>
-//           <p className="text-lg md:text-xl text-foreground leading-relaxed max-w-4xl mx-auto">
-//             At The Checklist Co., we are a team of passionate lawyers and compliance professionals with a single vision: 
-//             to simplify and streamline end-to-end compliance for businesses. Rooted in Southern India, our goal is to 
-//             expand nationwide, becoming the trusted partner for clarity, compliance, and confidence.
-//           </p>
-//         </div>
-
-//         <div className="grid md:grid-cols-2 gap-8 mt-12">
-//           <Card className="border-accent/30 bg-gradient-to-br from-accent/5 to-accent/10 hover:shadow-lg transition-all hover:scale-105">
-//             <CardContent className="pt-8 pb-8">
-//               <div className="flex items-start space-x-4">
-//                 <div className="bg-accent/20 p-3 rounded-lg">
-//                   <CheckSquare className="h-8 w-8 text-accent flex-shrink-0" />
-//                 </div>
-//                 <div>
-//                   <h3 className="text-2xl font-semibold mb-3 text-primary">Our Mission</h3>
-//                   <p className="text-foreground leading-relaxed">
-//                     Deliver reliable, transparent, and cost-effective services, freeing businesses from compliance burdens so they can focus on growth and innovation.
-//                   </p>
-//                 </div>
-//               </div>
-//             </CardContent>
-//           </Card>
-
-//           <Card className="border-accent/30 bg-gradient-to-br from-accent/5 to-accent/10 hover:shadow-lg transition-all hover:scale-105">
-//             <CardContent className="pt-8 pb-8">
-//               <div className="flex items-start space-x-4">
-//                 <div className="bg-accent/20 p-3 rounded-lg">
-//                   <TrendingUp className="h-8 w-8 text-accent flex-shrink-0" />
-//                 </div>
-//                 <div>
-//                   <h3 className="text-2xl font-semibold mb-3 text-primary">Our Vision</h3>
-//                   <p className="text-foreground leading-relaxed">
-//                     Building India's most trusted compliance partner—empowering businesses through clarity, driving growth through legal confidence, and enabling companies to scale confidently.
-//                   </p>
-//                 </div>
-//               </div>
-//             </CardContent>
-//           </Card>
-//         </div>
-//       </div>
-//     </section>
-
-//     {/* Core Values Section */}
-//     <section className="py-24 px-4 bg-muted/30">
-//       <div className="container mx-auto max-w-6xl">
-//         <div className="text-center mb-16">
-//           <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6">Our Core Values</h2>
-//           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-//             The principles that guide everything we do
-//           </p>
-//         </div>
-
-//         <div className="grid md:grid-cols-3 gap-8">
-//           {values.map((value, index) => {
-//             const IconComponent = value.icon;
-//             return (
-//               <Card key={index} className="border-accent/20 bg-card hover:shadow-xl transition-all duration-300 hover:scale-105 group">
-//                 <CardContent className="pt-10 pb-8 text-center">
-//                   <div className="bg-accent/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-accent/20 transition-colors">
-//                     <IconComponent className="h-10 w-10 text-accent" />
-//                   </div>
-//                   <h3 className="text-2xl font-semibold mb-4 text-primary">{value.title}</h3>
-//                   <p className="text-muted-foreground leading-relaxed">{value.description}</p>
-//                 </CardContent>
-//               </Card>
-//             );
-//           })}
-//         </div>
-//       </div>
-//     </section>
-
-//     {/* Why Choose Section */}
-//     <section className="py-24 px-4">
-//       <div className="container mx-auto">
-//         <div className="text-center mb-16">
-//           <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6">Why Choose The Checklist Co?</h2>
-//           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-//             Our unique approach brings clarity over chaos, guiding you with transparency and precision. 
-//             We craft personalized checklists and are deeply committed to deadlines, ensuring all statutory 
-//             requirements are met on time, every time.
-//           </p>
-//         </div>
-
-//         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
-//           {whyChoose.map((item, index) => {
-//             const IconComponent = item.icon;
-//             return (
-//               <Card key={index} className="border-border hover:border-accent transition-all hover:shadow-xl group">
-//                 <CardContent className="pt-8 pb-8">
-//                   <div className="bg-accent/10 w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
-//                     <IconComponent className="h-7 w-7 text-accent" />
-//                   </div>
-//                   <h3 className="text-xl font-semibold mb-4 text-primary">{item.title}</h3>
-//                   <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
-//                 </CardContent>
-//               </Card>
-//             );
-//           })}
-//         </div>
-//       </div>
-//     </section>
-
-//     {/* Services Section - Carousel */}
-//     <section className="py-20 px-4">
-//       <div className="container mx-auto">
-//         <div className="text-center mb-16">
-//           <h2 className="text-4xl font-bold text-primary mb-2">Our Services</h2>
-//           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-//             Comprehensive services across various domains to ensure your business remains compliant and operates smoothly
-//           </p>
-//         </div>
-
-//         <div
-//           onMouseEnter={() => setIsPaused(true)}
-//           onMouseLeave={() => setIsPaused(false)}
-//           className="relative max-w-5xl mx-auto"
-//         >
-//           <Carousel setApi={setCarouselApi} opts={{ loop: true, align: "start" }}>
-//             <CarouselContent>
-//               {services.map((service, index) => {
-//                 const ActiveIcon = service.icon;
-//                 const isActive = index === currentIndex;
-//                 return (
-//                   <CarouselItem key={service.title} className="md:basis-1/2 lg:basis-1/3">
-//                     <Card className={`border-border transition-all duration-300 ${isActive ? "border-accent shadow-lg" : "hover:border-accent"}`}>
-//                       <CardContent className="pt-8">
-//                         <div className={`mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-lg bg-accent/10 ${isActive ? "ring-2 ring-accent" : ""}`}>
-//                           <ActiveIcon className={`h-8 w-8 text-accent ${isActive ? "scale-110" : ""}`} />
-//                         </div>
-//                         <h3 className="text-xl font-semibold mb-3 text-primary text-center">{service.title}</h3>
-//                         <p className="text-muted-foreground mb-4 text-center">{service.description}</p>
-//                         <div className="text-center">
-//                           <Link to="/services" className="text-accent hover:underline font-medium inline-flex items-center">
-//                             Learn More <ArrowRight className="ml-2 h-4 w-4" />
-//                           </Link>
-//                         </div>
-//                       </CardContent>
-//                     </Card>
-//                   </CarouselItem>
-//                 );
-//               })}
-//             </CarouselContent>
-//             <CarouselPrevious className="-left-6 md:-left-12" />
-//             <CarouselNext className="-right-6 md:-right-12" />
-//           </Carousel>
-//         </div>
-//       </div>
-//     </section>
-
-//     {/* Target Clients */}
-//     <section className="py-24 px-4">
-//       <div className="container mx-auto">
-//         <div className="text-center mb-16">
-//           <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6">Projected Clients</h2>
-//           <p className="text-lg md:text-xl text-muted-foreground">Trusted by leading businesses across India</p>
-//         </div>
-
-//         <div className="max-w-5xl mx-auto">
-//           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 mb-16">
-//             {clients.map((client, index) => (
-//               <Card key={index} className="border-border text-center hover:border-accent transition-all hover:shadow-lg group">
-//                 <CardContent className="pt-8 pb-8">
-//                   <div className="bg-accent/10 w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-accent/20 transition-colors">
-//                     <client.icon className="h-10 w-10 text-accent" />
-//                   </div>
-//                   <p className="font-semibold text-lg text-primary">{client.name}</p>
-//                 </CardContent>
-//               </Card>
-//             ))}
-//           </div>
-
-//           <div className="bg-muted/50 rounded-2xl p-8 space-y-4">
-//             <h3 className="text-2xl font-semibold text-center text-primary mb-6">Target Segments</h3>
-//             <div className="grid md:grid-cols-3 gap-4">
-//               {[
-//                 "Emerging startups in South India",
-//                 "Hospitality & F&B chains",
-//                 "Manufacturing clusters in Southern Region"
-//               ].map((segment, index) => (
-//                 <div key={index} className="flex items-center gap-3 bg-background p-4 rounded-lg">
-//                   <CheckCircle2 className="h-6 w-6 text-accent flex-shrink-0" />
-//                   <p className="text-foreground font-medium">{segment}</p>
-//                 </div>
-//               ))}
-//             </div>
-//           </div>
-//         </div>
-//       </div>
-//     </section>
-
-//     {/* CTA Section */}
-//     <section className="py-24 px-4 relative overflow-hidden">
-//       <div className="absolute inset-0 bg-gradient-to-br from-[hsl(var(--hero-gradient-start))] to-[hsl(var(--hero-gradient-end))] opacity-20" />
-//       <div className="pointer-events-none absolute top-0 left-1/4 h-96 w-96 rounded-full bg-[hsl(var(--gold-glow))] opacity-20 blur-3xl" />
-//       <div className="pointer-events-none absolute bottom-0 right-1/4 h-96 w-96 rounded-full bg-[hsl(var(--gold-glow))] opacity-20 blur-3xl" />
-
-//       <div className="container mx-auto max-w-4xl relative z-10 text-center">
-//         <h2 className="text-4xl md:text-5xl font-bold mb-8 text-primary">Ready to Simplify Your Compliance?</h2>
-//         <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-//           Join hundreds of businesses that trust us with their compliance needs. Let's build a partnership that ensures your success.
-//         </p>
-//         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-//           <Link to="/contact">
-//             <Button size="lg" className="bg-accent hover:bg-accent/90 text-primary font-semibold shadow-xl hover:shadow-2xl transition-all hover:scale-105">
-//               Get Started Today
-//               <ArrowRight className="ml-2 h-5 w-5" />
-//             </Button>
-//           </Link>
-//           <Link to="/services">
-//             <Button size="lg" variant="outline" className="font-semibold border-2 hover:border-accent hover:text-accent transition-all">
-//               Explore Services
-//             </Button>
-//           </Link>
-//         </div>
-//       </div>
-//     </section>
-//   </Layout>
-// );
-// };
-
-// export default Home;
-
-
-
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { CheckSquare, Shield, Users, TrendingUp, ArrowRight, CheckCircle2, Building2, Store, Sparkles, Clock, Target, Zap, Lock, FileCheck, Puzzle } from "lucide-react";
+import {
+  CheckSquare, Shield, Users, TrendingUp, ArrowRight, CheckCircle2,
+  Building2, Sparkles, Target, Zap, Lock, FileCheck, Puzzle, ChevronRight
+} from "lucide-react";
 import Layout from "@/components/Layout";
 import { useEffect, useState } from "react";
-import { Carousel, CarouselApi, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 const Home = () => {
-  const [carouselApi, setCarouselApi] = useState<CarouselApi | null>(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const [counters, setCounters] = useState({ startups: 0, clients: 0, departments: 0 });
   const [hasAnimated, setHasAnimated] = useState(false);
 
   const stats = [
-    { value: 700, suffix: "+", label: "Successful Startups", key: "startups" },
-    { value: 2000, suffix: "+", label: "Client Advisory & Services", key: "clients" },
-    { value: 50, suffix: "+", label: "Departments Consulting", key: "departments" },
-    { value: "PAN India", suffix: "", label: "Coverage", key: "coverage" },
+    { value: 700, suffix: "+", label: "Successful Startups", key: "startups", icon: TrendingUp },
+    { value: 2000, suffix: "+", label: "Client Advisories", key: "clients", icon: Users },
+    { value: 50, suffix: "+", label: "Departments Served", key: "departments", icon: Building2 },
+    { value: "PAN India", suffix: "", label: "Coverage", key: "coverage", icon: Target },
   ];
 
   const values = [
-    { icon: Shield, title: "Confidentiality", description: "We safeguard every client's data with absolute discretion and trust" },
-    { icon: CheckCircle2, title: "Transparency", description: "Clear communication, honest timelines, and complete process visibility" },
-    { icon: Users, title: "Client-First Approach", description: "Every checklist and solution is personalized to your business needs" },
+    { icon: Shield, title: "Confidentiality", description: "We safeguard every client's data with absolute discretion and trust." },
+    { icon: CheckCircle2, title: "Transparency", description: "Clear communication, honest timelines, and complete process visibility." },
+    { icon: Users, title: "Client-First", description: "Every checklist and solution is personalized to your unique business needs." },
   ];
 
-  // Counter animation effect
+  const whyChoose = [
+    { icon: Sparkles, title: "Personalized Solutions", description: "Custom checklists tailored to your business structure, industry requirements, and long-term goals." },
+    { icon: Shield, title: "End-to-End Support", description: "From registration to annual filings, our expert team handles everything, providing complete peace of mind." },
+    { icon: Target, title: "Proactive Approach", description: "Built around your unique business needs, not a generic one-size-fits-all template." },
+    { icon: TrendingUp, title: "Ownership & Growth", description: "We take complete ownership, building robust systems that support your sustainable long-term growth." },
+  ];
+
+  const services = [
+    { icon: Building2, title: "Real Estate Services", description: "Property registrations, stamp duty compliance, land use approvals, and comprehensive real estate advisory." },
+    { icon: CheckSquare, title: "Legal Services", description: "Comprehensive legal advisory, contract drafting, agreement management, and dispute resolution." },
+    { icon: Shield, title: "Compliance Services", description: "End-to-end regulatory compliance including GST, ITR, factory, establishment, and labor compliance." },
+    { icon: TrendingUp, title: "Audit & Financial Services", description: "Company registrations, accounting services, statutory audits, tax planning, and financial consultancy." },
+  ];
+
+  const lovedBy = [
+    { icon: Puzzle, title: "Flexibility That Fits You", description: "Our agile team delivers bespoke compliance and governance solutions tailored to your unique business needs." },
+    { icon: Lock, title: "Security-First Technology", description: "We harness secure systems to boost your productivity and protect your sensitive business data." },
+    { icon: FileCheck, title: "Process-Driven Excellence", description: "From complex documentation to intricate workflows, our team ensures every detail is handled with precision." },
+    { icon: Zap, title: "One Size Fits One", description: "No two businesses are the same — we adopt a bespoke approach, creating solutions tailored just for you." },
+  ];
+
+  // Counter animation
   useEffect(() => {
     if (hasAnimated) return;
-
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
           setHasAnimated(true);
-
-          const startupDuration = 2000;
-          const startupSteps = 60;
-          const startupIncrement = 700 / startupSteps;
-          let startupCount = 0;
-
-          const startupInterval = setInterval(() => {
-            startupCount += startupIncrement;
-            if (startupCount >= 700) {
-              setCounters(prev => ({ ...prev, startups: 700 }));
-              clearInterval(startupInterval);
-            } else {
-              setCounters(prev => ({ ...prev, startups: Math.floor(startupCount) }));
-            }
-          }, startupDuration / startupSteps);
-
-          const clientDuration = 2000;
-          const clientSteps = 60;
-          const clientIncrement = 2000 / clientSteps;
-          let clientCount = 0;
-
-          const clientInterval = setInterval(() => {
-            clientCount += clientIncrement;
-            if (clientCount >= 2000) {
-              setCounters(prev => ({ ...prev, clients: 2000 }));
-              clearInterval(clientInterval);
-            } else {
-              setCounters(prev => ({ ...prev, clients: Math.floor(clientCount) }));
-            }
-          }, clientDuration / clientSteps);
-
-          const deptDuration = 2000;
-          const deptSteps = 60;
-          const deptIncrement = 50 / deptSteps;
-          let deptCount = 0;
-
-          const deptInterval = setInterval(() => {
-            deptCount += deptIncrement;
-            if (deptCount >= 50) {
-              setCounters(prev => ({ ...prev, departments: 50 }));
-              clearInterval(deptInterval);
-            } else {
-              setCounters(prev => ({ ...prev, departments: Math.floor(deptCount) }));
-            }
-          }, deptDuration / deptSteps);
+          const animateCounter = (key: string, target: number) => {
+            const duration = 1800;
+            const steps = 60;
+            const increment = target / steps;
+            let count = 0;
+            const interval = setInterval(() => {
+              count += increment;
+              if (count >= target) {
+                setCounters(prev => ({ ...prev, [key]: target }));
+                clearInterval(interval);
+              } else {
+                setCounters(prev => ({ ...prev, [key]: Math.floor(count) }));
+              }
+            }, duration / steps);
+          };
+          animateCounter("startups", 700);
+          animateCounter("clients", 2000);
+          animateCounter("departments", 50);
         }
       },
-      { threshold: 0.5 }
+      { threshold: 0.3 }
     );
-
     const statsSection = document.getElementById('stats-section');
-    if (statsSection) {
-      observer.observe(statsSection);
-    }
-
-    return () => {
-      if (statsSection) {
-        observer.unobserve(statsSection);
-      }
-    };
+    if (statsSection) observer.observe(statsSection);
+    return () => { if (statsSection) observer.unobserve(statsSection); };
   }, [hasAnimated]);
-
-  const whyChoose = [
-    {
-      icon: Sparkles,
-      title: "Personalized Solutions",
-      description: "Custom checklists tailored to your business structure, industry requirements, and long-term goals",
-    },
-    {
-      icon: Shield,
-      title: "End-to-End Support",
-      description: "From registration to annual filings, our expert team handles everything, providing complete peace of mind",
-    },
-    {
-      icon: Target,
-      title: "Proactive Approach",
-      description: "Built around your unique business needs, not a generic one-size-fits-all template",
-    },
-    {
-      icon: TrendingUp,
-      title: "Ownership & Growth",
-      description: "We take complete ownership, building robust systems that support your sustainable long-term growth",
-    },
-  ];
-
-  const lovedByFeatures = [
-    {
-      icon: Puzzle,
-      title: "Flexibility That Fits You",
-      description: "Our agile team delivers bespoke compliance and governance solutions tailored to your unique business needs.",
-    },
-    {
-      icon: Lock,
-      title: "Cutting-Edge Technology & Security",
-      description: "We harness next-gen tools and secure systems to boost your productivity and protect your data.",
-    },
-    {
-      icon: FileCheck,
-      title: "Process-Driven Excellence",
-      description: "From complex documentation to intricate workflows, our team ensures every detail is handled with precision.",
-    },
-    {
-      icon: Zap,
-      title: "Customized for Every Business",
-      description: "No two businesses are the same - that's why we adopt a 'one size fits one' approach, creating solutions just for you.",
-    },
-  ];
-
-  const services = [
-    {
-      icon: Building2,
-      title: "Real Estate Services",
-      description: "Property registrations, stamp duty compliance, land use approvals, and comprehensive real estate advisory.",
-    },
-    {
-      icon: CheckSquare,
-      title: "Legal Services",
-      description: "Comprehensive legal advisory, contract drafting, agreement management, and dispute resolution.",
-    },
-    {
-      icon: Shield,
-      title: "Compliance Services",
-      description: "End-to-end regulatory compliance including GST, ITR, factory, establishment, and labor compliance.",
-    },
-    {
-      icon: TrendingUp,
-      title: "Audit & Financial Services",
-      description: "Company registrations, accounting services, statutory audits, tax planning, and financial consultancy.",
-    },
-  ];
-
-  useEffect(() => {
-    if (!carouselApi) return;
-    const onSelect = () => setCurrentIndex(carouselApi.selectedScrollSnap());
-    carouselApi.on("select", onSelect);
-    onSelect();
-    return () => {
-      carouselApi.off("select", onSelect);
-    };
-  }, [carouselApi]);
-
-  useEffect(() => {
-    if (!carouselApi) return;
-    const interval = setInterval(() => {
-      if (!isPaused) {
-        carouselApi.scrollNext();
-      }
-    }, 4000);
-    return () => clearInterval(interval);
-  }, [carouselApi, isPaused]);
 
   return (
     <Layout>
-      {/* Hero Section - Clean Light Mode Structure */}
-      <section className="relative pt-32 pb-24 px-4 overflow-hidden bg-background">
-        <div className="absolute inset-0 bg-gradient-to-b from-background to-muted/30" />
+      {/* ===================== HERO SECTION ===================== */}
+      <section className="relative min-h-screen flex items-center overflow-hidden bg-background pt-20">
+        {/* Subtle dot grid background */}
+        <div className="absolute inset-0 dot-pattern opacity-40 dark:opacity-20" />
 
-        <div className="container mx-auto relative z-10">
-          <div className="max-w-4xl mx-auto text-center space-y-8">
-            <div className="inline-block animate-fade-in">
-              <div className="bg-white border border-border rounded-full px-6 py-2 shadow-sm">
-                <span className="text-sm font-medium text-primary flex items-center gap-2">
-                  <Shield className="h-4 w-4 text-emerald-500" />
-                  Securing 400+ Startups & Enterprises
+        {/* Soft gradient blobs */}
+        <div className="absolute top-1/4 right-0 w-[600px] h-[600px] bg-accent/8 rounded-full blur-[120px] pointer-events-none dark:bg-accent/5" />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 relative z-10">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+
+            {/* Left: Text Content */}
+            <div className="space-y-8">
+              {/* Trust badge */}
+              <div className="animate-fade-in-up" style={{ animationDelay: '0s' }}>
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-accent bg-accent/10 border border-accent/20 rounded-full px-4 py-2">
+                  <Shield className="h-4 w-4" />
+                  Trusted by 400+ Startups & Enterprises
                 </span>
               </div>
-            </div>
 
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight font-display animate-fade-in-up text-primary">
-              The CheckList Co.
-              <span className="text-muted-foreground block mt-3 text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight">Your compliance partner for every checklist</span>
-            </h1>
-
-            <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-              We transform complex regulations into clear roadmaps, provide expert legal solutions, and ensure your business stays 100% compliant.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-6 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-              <Link to="/contact">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-md transition-all">
-                  Get Started
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </Link>
-              <Link to="/services">
-                <Button size="lg" variant="outline" className="font-semibold border-border bg-white hover:bg-muted transition-all text-primary">
-                  Our Services
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section id="stats-section" className="py-16 bg-white border-y border-border/50">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="flex justify-center mb-3">
-                  <div className="bg-muted p-3 rounded-full">
-                    {index === 0 && <TrendingUp className="h-5 w-5 text-primary" />}
-                    {index === 1 && <Users className="h-5 w-5 text-primary" />}
-                    {index === 2 && <Building2 className="h-5 w-5 text-primary" />}
-                    {index === 3 && <Target className="h-5 w-5 text-primary" />}
-                  </div>
-                </div>
-                <div className="text-4xl font-bold text-primary mb-1">
-                  {stat.key === "coverage" ? stat.value : `${counters[stat.key as keyof typeof counters]}${stat.suffix}`}
-                </div>
-                <div className="text-sm text-muted-foreground font-medium uppercase tracking-wider">{stat.label}</div>
+              {/* Headline */}
+              <div className="animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
+                <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.05] tracking-tight">
+                  Your compliance
+                  <span className="block">partner for</span>
+                  <span className="block text-accent">every checklist.</span>
+                </h1>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Who We Are Section - Grid Version */}
-      <section className="py-24 px-4 bg-muted/20">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-4xl font-bold text-primary mb-6">Simplifying End-to-End Compliance</h2>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-                Based in Southern India, we are a team of passionate lawyers and compliance professionals.
-                Our vision is to expand nationwide, becoming the trusted partner for clarity, compliance, and confidence.
+              {/* Subtext */}
+              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
+                We transform complex regulations into clear roadmaps, provide bespoke legal solutions, and ensure your business operates with absolute confidence.
               </p>
-              <div className="space-y-6">
-                <div className="flex items-start space-x-4">
-                  <div className="bg-white border border-border p-3 rounded-lg shadow-sm">
-                    <CheckSquare className="h-6 w-6 text-emerald-600" />
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-semibold mb-2 text-primary">Clear Mission</h4>
-                    <p className="text-muted-foreground">Deliver reliable, transparent, and cost-effective services, freeing businesses to focus on growth.</p>
-                  </div>
+
+              {/* CTAs */}
+              <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
+                <Link to="/contact">
+                  <Button
+                    size="lg"
+                    className="bg-accent hover:bg-accent/90 text-white font-semibold h-13 px-8 rounded-xl shadow-lg shadow-accent/20 hover:shadow-accent/30 hover:-translate-y-0.5 transition-all duration-200 w-full sm:w-auto"
+                  >
+                    Consult Our Experts
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </Button>
+                </Link>
+                <Link to="/services">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="h-13 px-8 rounded-xl font-semibold border-border text-foreground hover:bg-muted/60 transition-all duration-200 w-full sm:w-auto"
+                  >
+                    Explore Services
+                  </Button>
+                </Link>
+              </div>
+
+              {/* Small social proof */}
+              <div className="flex items-center gap-6 pt-2 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="h-5 w-5 text-accent" />
+                  <span className="text-sm text-muted-foreground font-medium">PAN India Coverage</span>
                 </div>
-                <div className="flex items-start space-x-4">
-                  <div className="bg-white border border-border p-3 rounded-lg shadow-sm">
-                    <TrendingUp className="h-6 w-6 text-blue-600" />
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-semibold mb-2 text-primary">Strategic Vision</h4>
-                    <p className="text-muted-foreground">Building India's most trusted compliance partner, driving growth through absolute legal confidence.</p>
-                  </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="h-5 w-5 text-accent" />
+                  <span className="text-sm text-muted-foreground font-medium">700+ Startups Served</span>
                 </div>
               </div>
             </div>
-            <div className="relative">
-              {/* Minimal Placeholder for high quality image or abstract graphic */}
-              <div className="aspect-square bg-muted rounded-2xl border border-border overflow-hidden flex items-center justify-center">
-                <Building2 className="h-24 w-24 text-muted-foreground/30" />
-              </div>
-              <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl border border-border shadow-lg">
-                <div className="flex items-center space-x-4">
-                  <div className="bg-emerald-100 p-3 rounded-full">
-                    <Shield className="h-6 w-6 text-emerald-600" />
+
+            {/* Right: Visual card */}
+            <div className="animate-slide-in-right relative" style={{ animationDelay: '0.2s' }}>
+              <div className="relative">
+                {/* Main card */}
+                <div className="bg-card border border-border rounded-3xl p-10 shadow-xl">
+                  <div className="flex items-center gap-4 mb-8">
+                    <div className="w-12 h-12 bg-accent/10 rounded-2xl flex items-center justify-center">
+                      <Building2 className="h-6 w-6 text-accent" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-foreground">Excellence in Compliance</p>
+                      <p className="text-sm text-muted-foreground">Guiding continuous growth</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="font-bold text-primary text-xl">100%</p>
-                    <p className="text-sm text-muted-foreground font-medium uppercase tracking-wide">Compliance Rate</p>
+
+                  {/* Stats grid inside card */}
+                  <div className="grid grid-cols-2 gap-4">
+                    {[
+                      { num: "700+", label: "Startups" },
+                      { num: "2000+", label: "Advisories" },
+                      { num: "100%", label: "Compliance" },
+                      { num: "PAN India", label: "Coverage" },
+                    ].map((item, i) => (
+                      <div key={i} className="bg-muted/50 dark:bg-muted/30 rounded-2xl p-5">
+                        <p className="text-2xl font-bold text-foreground">{item.num}</p>
+                        <p className="text-sm text-muted-foreground mt-1">{item.label}</p>
+                      </div>
+                    ))}
                   </div>
                 </div>
+
+                {/* Floating badge */}
+                <div className="absolute -bottom-5 -left-5 bg-card border border-border rounded-2xl px-5 py-4 shadow-lg flex items-center gap-3">
+                  <div className="w-9 h-9 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center">
+                    <CheckCircle2 className="h-5 w-5 text-green-600 dark:text-green-400" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-foreground">100% Success Rate</p>
+                    <p className="text-xs text-muted-foreground">All compliance filings</p>
+                  </div>
+                </div>
+
+                {/* Decorative accent circle */}
+                <div className="absolute -top-6 -right-6 w-24 h-24 bg-accent/10 rounded-full blur-xl" />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Core Values Section - Clean Background */}
-      <section className="py-24 px-4 bg-white border-y border-border/50">
-        <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6">Our Core Values</h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-              The principles that guide everything we do
-            </p>
+      {/* ===================== STATS SECTION ===================== */}
+      <section
+        id="stats-section"
+        className="py-16 bg-card border-y border-border"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-0 divide-x divide-border">
+            {stats.map((stat, index) => {
+              const Icon = stat.icon;
+              return (
+                <div key={index} className="text-center px-8 py-4">
+                  <Icon className="h-5 w-5 text-accent mx-auto mb-3 opacity-80" />
+                  <div className="text-3xl md:text-4xl font-bold text-foreground mb-1 tracking-tight">
+                    {stat.key === "coverage"
+                      ? stat.value
+                      : `${counters[stat.key as keyof typeof counters]}${stat.suffix}`}
+                  </div>
+                  <div className="text-xs text-muted-foreground font-medium uppercase tracking-widest">
+                    {stat.label}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ===================== WHO WE ARE SECTION ===================== */}
+      <section className="py-24 md:py-32 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+
+            {/* Left image placeholder */}
+            <div className="relative order-2 lg:order-1">
+              <div className="bg-card border border-border rounded-3xl overflow-hidden shadow-lg aspect-[4/3] flex flex-col justify-end">
+                {/* Top area with visual */}
+                <div className="flex-1 bg-muted/30 flex items-center justify-center p-10">
+                  <div className="text-center">
+                    <div className="w-24 h-24 bg-accent/10 rounded-3xl flex items-center justify-center mx-auto mb-6">
+                      <Shield className="h-12 w-12 text-accent" />
+                    </div>
+                    <p className="font-semibold text-lg text-foreground">Robust Legal Frameworks</p>
+                    <p className="text-muted-foreground text-sm mt-1">Built for every complexity</p>
+                  </div>
+                </div>
+                {/* Bottom bar */}
+                <div className="border-t border-border p-5 flex items-center gap-4">
+                  <div className="flex -space-x-2">
+                    {["bg-blue-400", "bg-emerald-400", "bg-violet-400"].map((c, i) => (
+                      <div key={i} className={`w-8 h-8 rounded-full ${c} border-2 border-card`} />
+                    ))}
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    <span className="font-semibold text-foreground">Expert team</span> ready to help
+                  </p>
+                </div>
+              </div>
+
+              {/* Floating mini card */}
+              <div className="absolute top-6 -right-6 bg-card border border-border rounded-2xl p-5 shadow-xl w-56 hidden md:block">
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 bg-accent/10 rounded-xl flex items-center justify-center shrink-0">
+                    <TrendingUp className="h-5 w-5 text-accent" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">Scale Safely</p>
+                    <p className="text-xs text-muted-foreground mt-1 leading-snug">End-to-end framework shielding your growth</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right content */}
+            <div className="order-1 lg:order-2 space-y-8">
+              <div>
+                <p className="section-tag text-sm font-semibold text-accent uppercase tracking-widest mb-4">Who We Are</p>
+                <h2 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
+                  Simplifying End-to-End Compliance
+                </h2>
+              </div>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Based in Southern India, we are an elite team of lawyers and compliance professionals. Our vision is to expand nationwide, becoming the definitive partner for clarity, compliance, and absolute confidence.
+              </p>
+
+              <div className="space-y-5">
+                {[
+                  { icon: CheckSquare, title: "Clear Mission", desc: "Deliver reliable, transparent, and cost-effective services, freeing businesses to focus on their real growth." },
+                  { icon: TrendingUp, title: "Strategic Vision", desc: "Building India's most trusted compliance partner, driving exponential growth through legal confidence." },
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-5 group">
+                    <div className="w-12 h-12 bg-card border border-border rounded-2xl flex items-center justify-center shrink-0 group-hover:border-accent/40 group-hover:bg-accent/5 transition-all duration-200 shadow-sm">
+                      <item.icon className="h-5 w-5 text-accent" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-foreground mb-1">{item.title}</h4>
+                      <p className="text-muted-foreground text-sm leading-relaxed">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <Link to="/about" className="inline-flex items-center gap-2 text-accent font-semibold hover:gap-3 transition-all duration-200 text-sm">
+                Learn more about us <ChevronRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================== CORE VALUES ===================== */}
+      <section className="py-24 bg-muted/30 dark:bg-muted/10 border-y border-border">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <p className="text-sm font-semibold text-accent uppercase tracking-widest mb-3">Our Foundation</p>
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground">Core Values</h2>
+            <p className="text-muted-foreground mt-4 text-lg">The principles that govern our every action and decision.</p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-6">
             {values.map((value, index) => {
               const IconComponent = value.icon;
               return (
-                <Card key={index} className="border-border bg-white hover:border-accent/50 hover:shadow-lg transition-all duration-300 group">
-                  <CardContent className="pt-10 pb-8 text-center">
-                    <div className="bg-muted w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:bg-accent/10 transition-colors">
-                      <IconComponent className="h-8 w-8 text-primary group-hover:text-accent transition-colors" />
+                <Card
+                  key={index}
+                  className="border-border bg-card hover:shadow-xl hover:shadow-black/5 hover:-translate-y-1 transition-all duration-300 group"
+                >
+                  <CardContent className="p-8">
+                    <div className="w-14 h-14 bg-accent/10 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-accent/15 transition-colors">
+                      <IconComponent className="h-7 w-7 text-accent" />
                     </div>
-                    <h3 className="text-2xl font-semibold mb-4 text-primary">{value.title}</h3>
+                    <h3 className="text-xl font-semibold text-foreground mb-3">{value.title}</h3>
                     <p className="text-muted-foreground leading-relaxed">{value.description}</p>
                   </CardContent>
                 </Card>
@@ -810,28 +343,34 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Why Choose Section - Clean Background */}
-      <section className="py-24 px-4 bg-background">
-        <div className="container mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6">Why Choose The CheckList Co?</h2>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Our unique approach brings clarity over chaos, guiding you with transparency and precision.
-              We craft personalized checklists and are deeply committed to deadlines, ensuring all statutory
-              requirements are met on time, every time.
+      {/* ===================== WHY CHOOSE US ===================== */}
+      <section className="py-24 md:py-32 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-16">
+            <div>
+              <p className="section-tag text-sm font-semibold text-accent uppercase tracking-widest mb-4">Why Choose Us</p>
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground max-w-lg leading-tight">
+                Why The Checklist Co.?
+              </h2>
+            </div>
+            <p className="text-lg text-muted-foreground max-w-md">
+              We replace chaotic, reactive compliance with structured, proactive frameworks designed for scale.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
             {whyChoose.map((item, index) => {
               const IconComponent = item.icon;
               return (
-                <Card key={index} className="border-border hover:border-accent transition-all hover:shadow-xl group">
-                  <CardContent className="pt-8 pb-8">
-                    <div className="bg-accent/10 w-14 h-14 rounded-xl flex items-center justify-center mb-5 group-hover:bg-accent/20 transition-colors">
-                      <IconComponent className="h-7 w-7 text-accent" />
+                <Card
+                  key={index}
+                  className="border-border bg-card hover:border-accent/30 hover:shadow-lg transition-all duration-300 group"
+                >
+                  <CardContent className="p-7">
+                    <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-accent/15 transition-colors">
+                      <IconComponent className="h-6 w-6 text-accent" />
                     </div>
-                    <h3 className="text-xl font-semibold mb-4 text-primary">{item.title}</h3>
+                    <h3 className="text-lg font-semibold text-foreground mb-3">{item.title}</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
                   </CardContent>
                 </Card>
@@ -841,111 +380,116 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Services Section - Subtle Gradient Background */}
-      <section className="py-20 px-4 bg-gradient-to-br from-muted/20 to-background">
-        <div className="container mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-primary mb-2">Our Services</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Comprehensive services across various domains to ensure your business remains compliant and operates smoothly
-            </p>
-          </div>
+      {/* ===================== SERVICES SECTION ===================== */}
+      <section className="py-24 bg-muted/30 dark:bg-muted/10 border-t border-border">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-12">
+            {/* Sticky left column */}
+            <div className="lg:col-span-4 lg:sticky lg:top-24 self-start space-y-6">
+              <p className="section-tag text-sm font-semibold text-accent uppercase tracking-widest">Our Expertise</p>
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
+                Premium Legal & Compliance Services
+              </h2>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Bespoke methodologies to ensure your enterprise not only meets standards, but sets them.
+              </p>
+              <Link to="/services">
+                <Button
+                  size="lg"
+                  className="bg-accent hover:bg-accent/90 text-white font-semibold px-7 rounded-xl shadow-md shadow-accent/20 hover:-translate-y-0.5 transition-all duration-200"
+                >
+                  View All Services
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
+            </div>
 
-          <div
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            className="relative max-w-5xl mx-auto"
-          >
-            <Carousel setApi={setCarouselApi} opts={{ loop: true, align: "start" }}>
-              <CarouselContent>
-                {services.map((service, index) => {
-                  const ActiveIcon = service.icon;
-                  const isActive = index === currentIndex;
-                  return (
-                    <CarouselItem key={service.title} className="md:basis-1/2 lg:basis-1/3">
-                      <Card className={`border-border transition-all duration-300 ${isActive ? "border-accent shadow-lg" : "hover:border-accent"}`}>
-                        <CardContent className="pt-8">
-                          <div className={`mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-lg bg-accent/10 ${isActive ? "ring-2 ring-accent" : ""}`}>
-                            <ActiveIcon className={`h-8 w-8 text-accent ${isActive ? "scale-110" : ""}`} />
-                          </div>
-                          <h3 className="text-xl font-semibold mb-3 text-primary text-center">{service.title}</h3>
-                          <p className="text-muted-foreground mb-4 text-center">{service.description}</p>
-                          <div className="text-center">
-                            <Link to="/services" className="text-accent hover:underline font-medium inline-flex items-center">
-                              Learn More <ArrowRight className="ml-2 h-4 w-4" />
-                            </Link>
-                          </div>
-                        </CardContent>
-                      </Card>
-                    </CarouselItem>
-                  );
-                })}
-              </CarouselContent>
-              <CarouselPrevious className="-left-6 md:-left-12" />
-              <CarouselNext className="-right-6 md:-right-12" />
-            </Carousel>
+            {/* Services list */}
+            <div className="lg:col-span-8 space-y-4">
+              {services.map((service, index) => {
+                const ActiveIcon = service.icon;
+                return (
+                  <Card
+                    key={index}
+                    className="border-border bg-card hover:border-accent/30 hover:shadow-lg transition-all duration-300 group"
+                  >
+                    <CardContent className="p-7 flex gap-6 items-start">
+                      <div className="w-14 h-14 shrink-0 bg-muted/60 group-hover:bg-accent/10 rounded-2xl flex items-center justify-center transition-colors">
+                        <ActiveIcon className="h-7 w-7 text-muted-foreground group-hover:text-accent transition-colors" />
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-xl font-semibold text-foreground mb-2">{service.title}</h3>
+                        <p className="text-muted-foreground text-sm leading-relaxed mb-4">{service.description}</p>
+                        <Link
+                          to="/services"
+                          className="inline-flex items-center gap-1.5 text-accent text-sm font-semibold hover:gap-2.5 transition-all duration-200"
+                        >
+                          Learn more <ChevronRight className="h-4 w-4" />
+                        </Link>
+                      </div>
+                    </CardContent>
+                  </Card>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Loved by Startups Section - Clean Design */}
-      <section className="py-24 px-4 bg-muted/20 relative overflow-hidden">
-        {/* Glows removed for cleaner look */}
-
-        <div className="container mx-auto relative z-10">
-          <div className="text-center mb-16">
-            <div className="inline-block mb-4">
-              <div className="bg-white border border-border rounded-full px-6 py-2 shadow-sm">
-                <span className="text-sm font-semibold text-accent flex items-center gap-2">
-                  <Sparkles className="h-4 w-4" />
-                  Trusted by 400+ Startups & Enterprises
-                </span>
-              </div>
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-primary mb-6">Loved by Startups</h2>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
-              Our solutions are designed to give businesses a strong compliance foundation.
-              That's why over 400+ startups and enterprises trust us as their partner for growth.
-            </p>
+      {/* ===================== LOVED BY SECTION ===================== */}
+      <section className="py-24 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <p className="text-sm font-semibold text-accent uppercase tracking-widest mb-3">What Sets Us Apart</p>
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground">Loved by businesses</h2>
+            <p className="text-muted-foreground mt-4 text-lg">The principles that make us the first choice for compliance excellence.</p>
           </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-            {lovedByFeatures.map((feature, index) => {
-              const IconComponent = feature.icon;
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {lovedBy.map((item, index) => {
+              const Icon = item.icon;
               return (
-                <Card key={index} className="border-border bg-white hover:border-accent/50 hover:shadow-xl transition-all duration-300 group">
-                  <CardContent className="pt-8 pb-8">
-                    <div className="bg-muted w-16 h-16 rounded-2xl flex items-center justify-center mb-5 group-hover:bg-accent/10 transition-colors">
-                      <IconComponent className="h-8 w-8 text-primary group-hover:text-accent transition-colors" />
-                    </div>
-                    <h3 className="text-xl font-semibold mb-4 text-primary">{feature.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{feature.description}</p>
-                  </CardContent>
-                </Card>
+                <div key={index} className="bg-card border border-border rounded-2xl p-7 hover:border-accent/30 hover:shadow-lg transition-all duration-300 group">
+                  <div className="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-5 group-hover:bg-accent/15 transition-colors">
+                    <Icon className="h-6 w-6 text-accent" />
+                  </div>
+                  <h3 className="text-base font-semibold text-foreground mb-2">{item.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
+                </div>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* CTA Section - Clean Professional Structure */}
-      <section className="py-24 px-4 relative overflow-hidden bg-primary text-primary-foreground">
+      {/* ===================== CTA SECTION ===================== */}
+      {/* Light mode: soft warm bg with dark text. Dark mode: deep navy bg with light text. */}
+      <section className="py-24 md:py-32 bg-slate-100 dark:bg-slate-950 relative overflow-hidden border-t border-border">
+        {/* Subtle dot pattern overlay */}
+        <div className="absolute inset-0 dot-pattern opacity-30 dark:opacity-5" />
 
-        <div className="container mx-auto max-w-4xl relative z-10 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-8 text-primary">Ready to Simplify Your Compliance?</h2>
-          <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-            Join hundreds of businesses that trust us with their compliance needs. Let's build a partnership that ensures your success.
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white leading-tight mb-6">
+            Ready to Elevate Your Legal Framework?
+          </h2>
+          <p className="text-xl text-slate-600 dark:text-slate-300 mb-12 max-w-2xl mx-auto">
+            Join elite enterprises that trust The Checklist Co. to mandate excellence. Let's architect a partnership that guarantees long-term success.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-5 justify-center items-center">
             <Link to="/contact">
-              <Button size="lg" className="bg-white hover:bg-gray-100 text-primary font-semibold shadow-md transition-all">
-                Get Started Today
+              <Button
+                size="lg"
+                className="bg-accent hover:bg-accent/90 text-white font-semibold text-base h-14 px-12 rounded-xl shadow-lg shadow-accent/20 hover:-translate-y-0.5 transition-all duration-200 w-full sm:w-auto"
+              >
+                Schedule a Consultation
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
             <Link to="/services">
-              <Button size="lg" variant="outline" className="font-semibold border-white/20 text-white hover:bg-white/10 transition-all bg-transparent">
-                Explore Services
+              <Button
+                size="lg"
+                className="bg-slate-900 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-100 text-white dark:text-slate-900 font-semibold text-base h-14 px-12 rounded-xl transition-all duration-200 w-full sm:w-auto"
+              >
+                View Our Services
               </Button>
             </Link>
           </div>

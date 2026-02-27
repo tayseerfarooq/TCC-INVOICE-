@@ -40,20 +40,20 @@ const AdminDashboard = () => {
     };
 
     const statCards = [
-        { label: "Total Clients", value: stats.clients, icon: Users, color: "text-blue-600", bg: "bg-blue-100/50", border: "border-blue-100", link: "/admin/clients" },
-        { label: "Active Services", value: stats.services, icon: Briefcase, color: "text-emerald-600", bg: "bg-emerald-100/50", border: "border-emerald-100", link: "/admin/services" },
-        { label: "Documents", value: stats.documents, icon: FileText, color: "text-violet-600", bg: "bg-violet-100/50", border: "border-violet-100", link: "/admin/documents" },
-        { label: "Invoices", value: stats.invoices, icon: CreditCard, color: "text-amber-600", bg: "bg-amber-100/50", border: "border-amber-100", link: "/admin/invoices" },
-        { label: "System Logs", value: stats.auditLogs, icon: ScrollText, color: "text-rose-600", bg: "bg-rose-100/50", border: "border-rose-100", link: "/admin/audit-logs" },
+        { label: "Total Clients", value: stats.clients, icon: Users, color: "text-blue-600 dark:text-blue-400", bg: "bg-blue-100/50 dark:bg-blue-900/30", border: "border-blue-200 dark:border-blue-800", link: "/admin/clients" },
+        { label: "Active Services", value: stats.services, icon: Briefcase, color: "text-emerald-600 dark:text-emerald-400", bg: "bg-emerald-100/50 dark:bg-emerald-900/30", border: "border-emerald-200 dark:border-emerald-800", link: "/admin/services" },
+        { label: "Documents", value: stats.documents, icon: FileText, color: "text-violet-600 dark:text-violet-400", bg: "bg-violet-100/50 dark:bg-violet-900/30", border: "border-violet-200 dark:border-violet-800", link: "/admin/documents" },
+        { label: "Invoices", value: stats.invoices, icon: CreditCard, color: "text-amber-600 dark:text-amber-400", bg: "bg-amber-100/50 dark:bg-amber-900/30", border: "border-amber-200 dark:border-amber-800", link: "/admin/invoices" },
+        { label: "System Logs", value: stats.auditLogs, icon: ScrollText, color: "text-rose-600 dark:text-rose-400", bg: "bg-rose-100/50 dark:bg-rose-900/30", border: "border-rose-200 dark:border-rose-800", link: "/admin/audit-logs" },
     ];
 
     return (
         <AdminLayout>
             <div className="space-y-8 pb-8">
                 {/* Header Section */}
-                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-card p-6 rounded-xl border border-border/50 shadow-sm relative overflow-hidden">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 bg-card p-6 rounded-2xl border border-border shadow-sm relative overflow-hidden">
                     <div className="relative z-10">
-                        <h1 className="text-3xl font-bold tracking-tight text-primary">Admin Dashboard</h1>
+                        <h1 className="text-3xl font-bold tracking-tight text-foreground">Admin Dashboard</h1>
                         <p className="text-muted-foreground mt-1 text-sm">
                             Welcome back, {userInfo?.name || "Admin"}. Here's what's happening today.
                         </p>
@@ -69,7 +69,7 @@ const AdminDashboard = () => {
                         return (
                             <Card
                                 key={card.label}
-                                className={`cursor-pointer group hover:shadow-md transition-all duration-200 border-border/50 hover:border-accent/30 overflow-hidden relative`}
+                                className={`cursor-pointer group hover:shadow-md transition-all duration-200 border-border hover:border-accent/30 overflow-hidden relative bg-card`}
                                 onClick={() => navigate(card.link)}
                             >
                                 <CardContent className="p-5">
@@ -90,9 +90,9 @@ const AdminDashboard = () => {
                 </div>
 
                 {/* Recent Activity */}
-                <Card className="border-border/50 shadow-sm overflow-hidden">
-                    <CardHeader className="bg-muted/30 border-b border-border/50 py-4">
-                        <CardTitle className="text-lg font-semibold flex items-center space-x-2">
+                <Card className="border-border shadow-sm overflow-hidden bg-card">
+                    <CardHeader className="bg-muted/30 dark:bg-muted/10 border-b border-border py-4">
+                        <CardTitle className="text-lg font-semibold flex items-center space-x-2 text-foreground">
                             <Activity className="h-5 w-5 text-accent" />
                             <span>Recent Activity Tracker</span>
                         </CardTitle>
@@ -103,19 +103,19 @@ const AdminDashboard = () => {
                                 No recent activity found in the system.
                             </div>
                         ) : (
-                            <div className="divide-y divide-border/50">
+                            <div className="divide-y divide-border">
                                 {recentLogs.map((log: any) => (
                                     <div key={log.id} className="flex items-center justify-between p-4 hover:bg-muted/20 transition-colors">
                                         <div className="flex flex-col gap-1">
                                             <p className="text-sm font-medium text-foreground">{log.action}</p>
                                             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                                                <span className="font-semibold text-primary/80">{log.user?.name || "System"}</span>
+                                                <span className="font-semibold text-accent">{log.user?.name || "System"}</span>
                                                 <span className="h-1 w-1 rounded-full bg-border"></span>
                                                 <span>{log.ipAddress}</span>
                                             </div>
                                         </div>
                                         <div className="flex flex-col items-end gap-1">
-                                            <span className="text-xs font-medium bg-secondary/50 text-secondary-foreground px-2 py-1 rounded-md">
+                                            <span className="text-xs font-medium bg-muted/50 dark:bg-muted/30 text-foreground px-2 py-1 rounded-md">
                                                 {new Date(log.createdAt).toLocaleDateString()}
                                             </span>
                                             <span className="text-[11px] text-muted-foreground">

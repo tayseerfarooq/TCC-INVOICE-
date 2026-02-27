@@ -2,42 +2,46 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap');
 
 @layer base {
+
+  /* ===================== LIGHT MODE ===================== */
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    /* Background: clean off-white, not pure white */
+    --background: 210 20% 98%;
+    /* Foreground: rich charcoal - high contrast */
+    --foreground: 220 25% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 220 25% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover-foreground: 220 25% 12%;
 
-    /* Deep navy primary */
-    --primary: 220 43% 12%;
-    --primary-foreground: 0 0% 100%;
+    /* Primary: deep navy-slate - strong, readable */
+    --primary: 222 47% 18%;
+    --primary-foreground: 210 40% 98%;
 
-    /* Refined gold accent */
-    --secondary: 43 60% 48%;
-    --secondary-foreground: 222 47% 11%;
+    /* Secondary: soft cool gray */
+    --secondary: 210 20% 94%;
+    --secondary-foreground: 220 25% 20%;
 
-    --muted: 210 16% 96%;
-    --muted-foreground: 215 15% 35%;
+    /* Accent: a clear, readable teal-slate blue — NOT gold */
+    /* This is the key fix: instead of washed-out gold, use a clear slate-blue */
+    --accent: 215 70% 38%;
+    --accent-foreground: 0 0% 100%;
 
-    /* Gold accent */
-    --accent: 43 60% 48%;
-    --accent-foreground: 222 47% 11%;
+    /* Muted: very soft, barely there */
+    --muted: 210 20% 95%;
+    --muted-foreground: 220 15% 46%;
 
-    --destructive: 0 72% 46%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 210 18% 90%;
-    --input: 210 18% 90%;
-    --ring: 43 60% 48%;
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 222 47% 18%;
 
     --radius: 0.5rem;
 
@@ -49,43 +53,45 @@ All colors MUST be HSL.
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
-
-    /* Law-firm hero tones */
-    --hero-gradient-start: 220 45% 12%;
-    --hero-gradient-end: 220 30% 20%;
-    --gold-glow: 43 60% 48%;
   }
 
+  /* ===================== DARK MODE ===================== */
   .dark {
-    --background: 210 40% 8%;
-    --foreground: 0 0% 98%;
+    /* Rich dark background */
+    --background: 222 30% 9%;
+    /* High-contrast off-white text */
+    --foreground: 210 30% 94%;
 
-    --card: 210 35% 12%;
-    --card-foreground: 0 0% 98%;
+    --card: 222 28% 13%;
+    --card-foreground: 210 30% 94%;
 
-    --popover: 210 35% 12%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 222 28% 13%;
+    --popover-foreground: 210 30% 94%;
 
-    --primary: 0 0% 98%;
-    --primary-foreground: 210 40% 15%;
+    /* Primary: for dark mode use light slate */
+    --primary: 210 30% 88%;
+    --primary-foreground: 222 30% 9%;
 
-    --secondary: 43 48% 60%;
-    --secondary-foreground: 210 40% 15%;
+    /* Secondary: slightly lighter dark */
+    --secondary: 222 25% 18%;
+    --secondary-foreground: 210 30% 88%;
 
-    --muted: 210 30% 20%;
-    --muted-foreground: 210 20% 70%;
+    /* Accent: a warm slate-blue that reads clearly on dark bg */
+    --accent: 215 75% 62%;
+    --accent-foreground: 222 30% 9%;
 
-    --accent: 43 48% 60%;
-    --accent-foreground: 210 40% 15%;
+    /* Muted: dark surfaces */
+    --muted: 222 25% 16%;
+    --muted-foreground: 220 15% 62%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 210 30% 20%;
-    --input: 210 30% 20%;
-    --ring: 43 48% 60%;
+    --border: 220 20% 22%;
+    --input: 220 20% 22%;
+    --ring: 215 75% 62%;
 
-    --sidebar-background: 240 5.9% 10%;
+    --sidebar-background: 222 47% 11%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
     --sidebar-primary-foreground: 0 0% 100%;
@@ -93,9 +99,6 @@ All colors MUST be HSL.
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
-
-    --hero-gradient-start: 210 45% 8%;
-    --hero-gradient-end: 210 35% 15%;
   }
 }
 
@@ -104,7 +107,90 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
     @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
   }
+}
+
+/* Custom Animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes count-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.7s ease-out forwards;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.7s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.7s ease-out forwards;
+}
+
+/* Subtle dot grid pattern */
+.dot-pattern {
+  background-image: radial-gradient(circle, hsl(var(--border)) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Section divider line accent */
+.section-tag::before {
+  content: '';
+  display: inline-block;
+  width: 2rem;
+  height: 2px;
+  background-color: hsl(var(--accent));
+  margin-right: 0.75rem;
+  vertical-align: middle;
 }
