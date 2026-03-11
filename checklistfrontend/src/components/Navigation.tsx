@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
-import logo from "@/assets/logo-2.png";
+import logo from "@/assets/newish.png";
 
 const Navigation = () => {
   const location = useLocation();
@@ -29,16 +29,13 @@ const Navigation = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-[72px]">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group flex-shrink-0">
+          <Link to="/" className="flex items-center group flex-shrink-0 py-2">
             <img
               src={logo}
               alt="The Checklist Co."
-              className="h-10 w-auto object-contain transition-transform group-hover:scale-105"
+              className="h-7 md:h-9 w-auto object-contain transition-all duration-300 group-hover:opacity-80 group-hover:scale-[1.02] drop-shadow-sm"
               loading="lazy"
             />
-            <span className="text-lg font-semibold tracking-tight text-primary whitespace-nowrap">
-              The Checklist Co.
-            </span>
           </Link>
 
           {/* Desktop Navigation */}

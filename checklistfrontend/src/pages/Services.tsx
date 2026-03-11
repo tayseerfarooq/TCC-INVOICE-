@@ -108,7 +108,7 @@ const Services = () => {
                 <Link to="/contact">
                   <Button
                     size="lg"
-                    className="bg-accent hover:bg-accent/90 text-white font-semibold h-13 px-8 rounded-xl shadow-lg shadow-accent/20 hover:shadow-accent/30 hover:-translate-y-0.5 transition-all duration-200 w-full sm:w-auto"
+                    className="bg-accent hover:bg-accent/90 text-white font-semibold text-base h-14 px-10 rounded-xl shadow-lg shadow-accent/20 hover:shadow-accent/30 hover:-translate-y-0.5 transition-all duration-200 w-full sm:w-auto"
                   >
                     Get Started Today
                     <ArrowRight className="ml-2 h-5 w-5" />
@@ -118,7 +118,7 @@ const Services = () => {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="h-13 px-8 rounded-xl font-semibold border-border text-foreground hover:bg-muted/60 transition-all duration-200 w-full sm:w-auto"
+                    className="h-14 px-10 rounded-xl font-semibold text-base border-border text-foreground bg-transparent hover:bg-muted/60 hover:text-foreground active:bg-muted/80 transition-all duration-200 w-full sm:w-auto"
                   >
                     Learn About Us
                   </Button>

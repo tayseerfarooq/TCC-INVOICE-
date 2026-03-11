@@ -198,7 +198,7 @@ const Contact = () => {
                   <Textarea id="message" name="message" value={formData.message} onChange={handleChange} required rows={6} placeholder="Tell us about your legal matter..." className="bg-card border-border" />
                 </div>
 
-                <Button type="submit" size="lg" className="w-full bg-accent hover:bg-accent/90 text-white font-semibold h-13 rounded-xl shadow-lg shadow-accent/20 hover:shadow-accent/30 hover:-translate-y-0.5 transition-all duration-200">
+                <Button type="submit" size="lg" className="w-full bg-accent hover:bg-accent/90 text-white font-semibold text-base h-14 rounded-xl shadow-lg shadow-accent/20 hover:shadow-accent/30 hover:-translate-y-0.5 transition-all duration-200">
                   Send Message
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>

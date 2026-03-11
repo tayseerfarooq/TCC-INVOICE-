@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin } from "lucide-react";
-import logo from "@/assets/logo-2.png";
+import logo from "@/assets/logo-4.png";
 
 const Footer = () => {
   return (
@@ -13,14 +13,11 @@ const Footer = () => {
               <img
                 src={logo}
                 alt="The Checklist Co."
-                className="h-10 w-auto object-contain brightness-0 invert transition-transform group-hover:scale-105"
+                className="h-16 md:h-20 w-auto object-contain transition-transform group-hover:scale-105"
                 loading="lazy"
               />
-              <span className="text-lg font-semibold tracking-tight whitespace-nowrap">
-                The Checklist Co.
-              </span>
             </Link>
-            <p className="text-sm text-primary-foreground/70 dark:text-slate-400 leading-relaxed max-w-xs">
+            <p className="text-sm text-primary-foreground/70 dark:text-slate-400 leading-relaxed max-w-xs mt-2">
               Your compliance partner for every checklist. Simplifying regulations across India.
             </p>
           </div>
@@ -74,7 +71,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="border-t border-primary-foreground/10 dark:border-slate-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-primary-foreground/50 dark:text-slate-500">
-            © {new Date().getFullYear()} The Checklist Co. All rights reserved.
+            © {new Date().getFullYear()} All rights reserved.
           </p>
           <div className="flex items-center gap-4 text-sm text-primary-foreground/50 dark:text-slate-500">
             <a href="#" className="hover:text-white dark:hover:text-white transition-colors">Privacy</a>

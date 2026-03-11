@@ -83,7 +83,7 @@ const Home = () => {
   return (
     <Layout>
       {/* ===================== HERO SECTION ===================== */}
-      <section className="relative min-h-screen flex items-center overflow-hidden bg-background pt-20">
+      <section className="relative overflow-hidden bg-background pt-28 pb-16 lg:pt-36 lg:pb-24">
         {/* Subtle dot grid background */}
         <div className="absolute inset-0 dot-pattern opacity-40 dark:opacity-20" />
 
@@ -91,19 +91,11 @@ const Home = () => {
         <div className="absolute top-1/4 right-0 w-[600px] h-[600px] bg-accent/8 rounded-full blur-[120px] pointer-events-none dark:bg-accent/5" />
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
 
             {/* Left: Text Content */}
             <div className="space-y-8">
-              {/* Trust badge */}
-              <div className="animate-fade-in-up" style={{ animationDelay: '0s' }}>
-                <span className="inline-flex items-center gap-2 text-sm font-medium text-accent bg-accent/10 border border-accent/20 rounded-full px-4 py-2">
-                  <Shield className="h-4 w-4" />
-                  Trusted by 400+ Startups & Enterprises
-                </span>
-              </div>
-
               {/* Headline */}
               <div className="animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
                 <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.05] tracking-tight">
@@ -123,7 +115,7 @@ const Home = () => {
                 <Link to="/contact">
                   <Button
                     size="lg"
-                    className="bg-accent hover:bg-accent/90 text-white font-semibold h-13 px-8 rounded-xl shadow-lg shadow-accent/20 hover:shadow-accent/30 hover:-translate-y-0.5 transition-all duration-200 w-full sm:w-auto"
+                    className="bg-accent hover:bg-accent/90 text-white font-semibold text-base h-14 px-10 rounded-xl shadow-lg shadow-accent/20 hover:shadow-accent/30 hover:-translate-y-0.5 transition-all duration-200 w-full sm:w-auto"
                   >
                     Consult Our Experts
                     <ArrowRight className="ml-2 h-5 w-5" />
@@ -133,7 +125,7 @@ const Home = () => {
                   <Button
                     size="lg"
                     variant="outline"
-                    className="h-13 px-8 rounded-xl font-semibold border-border text-foreground hover:bg-muted/60 transition-all duration-200 w-full sm:w-auto"
+                    className="h-14 px-10 rounded-xl font-semibold text-base border-border text-foreground bg-transparent hover:bg-muted/60 hover:text-foreground active:bg-muted/80 transition-all duration-200 w-full sm:w-auto"
                   >
                     Explore Services
                   </Button>
