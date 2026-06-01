@@ -147,23 +147,12 @@ const Home = () => {
 
             {/* Right: Visual Image */}
             <div className="animate-slide-in-right flex items-center justify-center lg:justify-end" style={{ animationDelay: '0.2s' }}>
-              <div className="relative w-full max-w-[500px]">
+              <div className="relative w-full max-w-[640px]">
                 <img 
                   src="/TCC.png" 
                   alt="The Checklist Co." 
                   className="w-full h-auto object-contain rounded-3xl drop-shadow-2xl hover:scale-[1.01] transition-transform duration-500"
                 />
-
-                {/* Floating badge */}
-                <div className="absolute -bottom-5 -left-5 bg-card border border-border rounded-2xl px-5 py-4 shadow-lg flex items-center gap-3">
-                  <div className="w-9 h-9 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center">
-                    <CheckCircle2 className="h-5 w-5 text-green-600 dark:text-green-400" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-foreground">100% Success Rate</p>
-                    <p className="text-xs text-muted-foreground">All compliance filings</p>
-                  </div>
-                </div>
 
                 {/* Decorative accent circle */}
                 <div className="absolute -top-6 -right-6 w-24 h-24 bg-accent/10 rounded-full blur-xl -z-10" />
