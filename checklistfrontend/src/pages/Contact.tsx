@@ -129,24 +129,37 @@ const Contact = () => {
       .join("\n");
   }
 
-  /* Submit to backend (send to marketing email) */
-  async function handleSubmit(e: React.FormEvent) {
+  /* Build pre-filled mailto link */
+  function buildMailtoLink() {
+    const to = "marketing@thechecklistco.in";
+    const subject = encodeURIComponent(`Enquiry from ${form.name} – ${form.serviceType}`);
+    const body = encodeURIComponent(
+      [
+        `Hi The Checklist Co.,`,
+        ``,
+        `I'd like to enquire about your services. Here are my details:`,
+        ``,
+        `Name: ${form.name}`,
+        form.phone ? `Phone: ${form.phone}` : null,
+        `Industry: ${form.industry}`,
+        `Service Needed: ${form.serviceType}`,
+        form.message ? `\nMessage:\n${form.message}` : null,
+        ``,
+        `Looking forward to hearing from you.`,
+        ``,
+        `Regards,`,
+        form.name,
+      ]
+        .filter((l) => l !== null)
+        .join("\n")
+    );
+    return `mailto:${to}?subject=${subject}&body=${body}`;
+  }
+
+  /* Open the user's email app with a pre-filled email */
+  function handleEmailClick(e: React.FormEvent) {
     e.preventDefault();
-    try {
-      await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.name,
-          phone: form.phone,
-          industry: form.industry,
-          serviceType: form.serviceType,
-          message: form.message,
-        }),
-      });
-    } catch {
-      // silent fail — still show confirmation
-    }
+    window.location.href = buildMailtoLink();
     setSubmitted(true);
   }
 
@@ -290,7 +303,7 @@ const Contact = () => {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form onSubmit={(e) => e.preventDefault()} className="space-y-5">
                   {/* Name + Phone */}
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
@@ -383,17 +396,18 @@ const Contact = () => {
                       <div className="flex-1 h-px bg-border" />
                     </div>
 
-                    {/* Send message */}
+                    {/* Send message — opens email client with pre-filled email */}
                     <button
-                      type="submit"
+                      type="button"
                       disabled={!isComplete}
+                      onClick={isComplete ? handleEmailClick : undefined}
                       className={`flex items-center justify-center gap-2 w-full h-13 py-3.5 rounded-xl font-semibold text-sm border transition-all duration-200 ${isComplete
                         ? "bg-card border-border text-foreground hover:bg-muted hover:border-accent/40 hover:-translate-y-0.5"
                         : "bg-card border-border text-muted-foreground cursor-not-allowed opacity-50"
                         }`}
                     >
                       <Send className="h-4 w-4" />
-                      Send us a message
+                      Send us an Email
                     </button>
 
                     <p className="text-xs text-muted-foreground text-center pt-1">
