@@ -133,7 +133,7 @@ const Contact = () => {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     try {
-      await fetch("http://localhost:3000/api/contact", {
+      await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -153,8 +153,8 @@ const Contact = () => {
   const contactInfo = [
     { icon: Phone, title: "Phone", value: "+91 70222 80402", href: "tel:+917022280402" },
     { icon: Mail, title: "Write to us", value: "marketing@thechecklistco.in", href: "mailto:marketing@thechecklistco.in" },
-    { icon: MapPin, title: "Location", value: "H.B.R Layout, Bengaluru" },
-    { icon: Clock, title: "Hours", value: "Mon–Sat: 9AM–7PM" },
+    { icon: MapPin, title: "Location", value: "R.T Nagar, Bengaluru" },
+    { icon: Clock, title: "Hours", value: "Mon–Sat: 9AM–8PM" },
   ];
 
   return (
@@ -368,8 +368,8 @@ const Contact = () => {
                       rel="noopener noreferrer"
                       onClick={!isComplete ? (e) => e.preventDefault() : undefined}
                       className={`flex items-center justify-center gap-3 w-full h-13 py-3.5 rounded-xl font-semibold text-sm transition-all duration-200 ${isComplete
-                          ? "bg-green-500 hover:bg-green-600 text-white shadow-lg shadow-green-500/20 hover:-translate-y-0.5"
-                          : "bg-green-500/30 text-green-700 dark:text-green-400 cursor-not-allowed opacity-60"
+                        ? "bg-green-500 hover:bg-green-600 text-white shadow-lg shadow-green-500/20 hover:-translate-y-0.5"
+                        : "bg-green-500/30 text-green-700 dark:text-green-400 cursor-not-allowed opacity-60"
                         }`}
                     >
                       <WAIcon className="w-5 h-5" />
@@ -388,8 +388,8 @@ const Contact = () => {
                       type="submit"
                       disabled={!isComplete}
                       className={`flex items-center justify-center gap-2 w-full h-13 py-3.5 rounded-xl font-semibold text-sm border transition-all duration-200 ${isComplete
-                          ? "bg-card border-border text-foreground hover:bg-muted hover:border-accent/40 hover:-translate-y-0.5"
-                          : "bg-card border-border text-muted-foreground cursor-not-allowed opacity-50"
+                        ? "bg-card border-border text-foreground hover:bg-muted hover:border-accent/40 hover:-translate-y-0.5"
+                        : "bg-card border-border text-muted-foreground cursor-not-allowed opacity-50"
                         }`}
                     >
                       <Send className="h-4 w-4" />

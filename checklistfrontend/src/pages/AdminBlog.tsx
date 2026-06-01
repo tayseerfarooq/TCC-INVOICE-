@@ -8,8 +8,11 @@ import {
 } from "@/components/ui/dialog";
 import {
   Plus, FileText, Edit, Trash2, Eye, EyeOff, Image as ImageIcon, X,
-  Bold, Italic, Heading2, Heading3, List, ListOrdered, Quote, Link as LinkIcon,
-  Type, Minus,
+  Bold, Italic, Underline, Strikethrough,
+  Heading1, Heading2, Heading3, Heading4,
+  List, ListOrdered, Quote, Link as LinkIcon,
+  Type, Minus, AlignLeft, AlignCenter, AlignRight, AlignJustify,
+  Subscript, Superscript, Indent, Outdent, Code, RemoveFormatting,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import AdminLayout from "@/components/AdminLayout";
@@ -29,27 +32,143 @@ interface BlogPost {
   updatedAt: string;
 }
 
-// ─── Rich Text Toolbar ───
+// ─── Toolbar Atoms ───────────────────────────────────────────────────────────
+
 const ToolbarButton = ({
-  onClick, active, children, title,
+  onClick, active, children, title, disabled,
 }: {
   onClick: () => void;
   active?: boolean;
   children: React.ReactNode;
   title: string;
+  disabled?: boolean;
 }) => (
   <button
     type="button"
     onMouseDown={(e) => { e.preventDefault(); onClick(); }}
-    className={`p-1.5 rounded transition-colors ${active
-      ? "bg-accent text-white"
-      : "text-muted-foreground hover:text-foreground hover:bg-muted"
-      }`}
+    disabled={disabled}
+    className={`p-1.5 rounded transition-colors flex items-center justify-center ${
+      disabled
+        ? "opacity-30 cursor-not-allowed"
+        : active
+        ? "bg-accent text-white"
+        : "text-muted-foreground hover:text-foreground hover:bg-muted"
+    }`}
     title={title}
   >
     {children}
   </button>
 );
+
+const Divider = () => <div className="w-px h-5 bg-border mx-1 flex-shrink-0" />;
+
+// Font options
+const FONTS = [
+  { label: "Default", value: "" },
+  { label: "Arial", value: "Arial, sans-serif" },
+  { label: "Georgia", value: "Georgia, serif" },
+  { label: "Times New Roman", value: "'Times New Roman', serif" },
+  { label: "Trebuchet MS", value: "'Trebuchet MS', sans-serif" },
+  { label: "Verdana", value: "Verdana, sans-serif" },
+  { label: "Courier New", value: "'Courier New', monospace" },
+  { label: "Palatino", value: "'Palatino Linotype', serif" },
+  { label: "Garamond", value: "Garamond, serif" },
+  { label: "Impact", value: "Impact, sans-serif" },
+];
+
+// Font size options
+const FONT_SIZES = ["10", "11", "12", "14", "16", "18", "20", "24", "28", "32", "36", "48", "72"];
+
+// Text colours
+const TEXT_COLORS = [
+  { label: "Black", value: "#000000" },
+  { label: "Dark Gray", value: "#374151" },
+  { label: "Gray", value: "#6b7280" },
+  { label: "Red", value: "#dc2626" },
+  { label: "Orange", value: "#ea580c" },
+  { label: "Amber", value: "#d97706" },
+  { label: "Yellow", value: "#ca8a04" },
+  { label: "Green", value: "#16a34a" },
+  { label: "Teal", value: "#0d9488" },
+  { label: "Blue", value: "#2563eb" },
+  { label: "Indigo", value: "#4f46e5" },
+  { label: "Purple", value: "#9333ea" },
+  { label: "Pink", value: "#db2777" },
+  { label: "White", value: "#ffffff" },
+];
+
+// Highlight colours
+const HIGHLIGHT_COLORS = [
+  { label: "None", value: "transparent" },
+  { label: "Yellow", value: "#fef08a" },
+  { label: "Green", value: "#bbf7d0" },
+  { label: "Blue", value: "#bfdbfe" },
+  { label: "Pink", value: "#fbcfe8" },
+  { label: "Orange", value: "#fed7aa" },
+  { label: "Purple", value: "#e9d5ff" },
+];
+
+// ─── Colour Picker Dropdown ────────────────────────────────────────────────
+
+const ColorPicker = ({
+  colors, selectedColor, onSelect, label, triggerStyle,
+}: {
+  colors: { label: string; value: string }[];
+  selectedColor: string;
+  onSelect: (val: string) => void;
+  label: string;
+  triggerStyle?: React.CSSProperties;
+}) => {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClick = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, []);
+
+  return (
+    <div className="relative" ref={ref}>
+      <button
+        type="button"
+        onMouseDown={(e) => { e.preventDefault(); setOpen((o) => !o); }}
+        title={label}
+        className="p-1.5 rounded hover:bg-muted transition-colors flex flex-col items-center gap-0.5"
+      >
+        <span className="text-muted-foreground" style={{ fontSize: 11, lineHeight: 1, ...triggerStyle }}>A</span>
+        <span
+          className="w-4 h-1 rounded-sm border border-border"
+          style={{ background: selectedColor === "transparent" ? "repeating-linear-gradient(45deg,#ccc 0,#ccc 2px,#fff 0,#fff 4px)" : selectedColor }}
+        />
+      </button>
+      {open && (
+        <div className="absolute top-full left-0 mt-1 z-50 bg-background border border-border rounded-lg shadow-xl p-2 flex flex-wrap gap-1 w-40">
+          {colors.map((c) => (
+            <button
+              key={c.value}
+              type="button"
+              title={c.label}
+              onMouseDown={(e) => { e.preventDefault(); onSelect(c.value); setOpen(false); }}
+              className={`w-6 h-6 rounded border-2 transition-transform hover:scale-110 ${
+                selectedColor === c.value ? "border-accent" : "border-border"
+              }`}
+              style={{
+                background: c.value === "transparent"
+                  ? "repeating-linear-gradient(45deg,#ccc 0,#ccc 2px,#fff 0,#fff 4px)"
+                  : c.value,
+              }}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+// ─── Main Component ─────────────────────────────────────────────────────────
 
 const AdminBlog = () => {
   const { toast } = useToast();
@@ -68,12 +187,16 @@ const AdminBlog = () => {
   const [removeCoverImage, setRemoveCoverImage] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // Toolbar state
+  const [selectedFont, setSelectedFont] = useState("");
+  const [selectedSize, setSelectedSize] = useState("14");
+  const [textColor, setTextColor] = useState("#000000");
+  const [highlightColor, setHighlightColor] = useState("transparent");
+
   const editorRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    loadPosts();
-  }, []);
+  useEffect(() => { loadPosts(); }, []);
 
   const loadPosts = async () => {
     setIsLoading(true);
@@ -83,7 +206,7 @@ const AdminBlog = () => {
         const data = await res.json();
         setPosts(data.data || []);
       }
-    } catch (err) {
+    } catch {
       toast({ title: "Error", description: "Failed to load blog posts", variant: "destructive" });
     } finally {
       setIsLoading(false);
@@ -91,47 +214,28 @@ const AdminBlog = () => {
   };
 
   const resetForm = () => {
-    setTitle("");
-    setAuthorName("");
-    setExcerpt("");
-    setIsPublished(false);
-    setCoverImageFile(null);
-    setCoverImagePreview(null);
-    setRemoveCoverImage(false);
-    setEditingPost(null);
+    setTitle(""); setAuthorName(""); setExcerpt(""); setIsPublished(false);
+    setCoverImageFile(null); setCoverImagePreview(null); setRemoveCoverImage(false);
+    setEditingPost(null); setSelectedFont(""); setSelectedSize("14");
+    setTextColor("#000000"); setHighlightColor("transparent");
     if (editorRef.current) editorRef.current.innerHTML = "";
   };
 
-  const openCreate = () => {
-    resetForm();
-    setDialogOpen(true);
-  };
+  const openCreate = () => { resetForm(); setDialogOpen(true); };
 
   const openEdit = (post: BlogPost) => {
-    setEditingPost(post);
-    setTitle(post.title);
-    setAuthorName(post.authorName);
-    setExcerpt(post.excerpt || "");
-    setIsPublished(post.isPublished);
-    setCoverImageFile(null);
-    setRemoveCoverImage(false);
-    if (post.coverImage) {
-      setCoverImagePreview(`${API_BASE_URL}/uploads/blog/${post.coverImage}`);
-    } else {
-      setCoverImagePreview(null);
-    }
+    setEditingPost(post); setTitle(post.title); setAuthorName(post.authorName);
+    setExcerpt(post.excerpt || ""); setIsPublished(post.isPublished);
+    setCoverImageFile(null); setRemoveCoverImage(false);
+    setCoverImagePreview(post.coverImage ? `${API_BASE_URL}/uploads/blog/${post.coverImage}` : null);
     setDialogOpen(true);
-    // Set content after dialog opens
-    setTimeout(() => {
-      if (editorRef.current) editorRef.current.innerHTML = post.content;
-    }, 100);
+    setTimeout(() => { if (editorRef.current) editorRef.current.innerHTML = post.content; }, 100);
   };
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setCoverImageFile(file);
-      setRemoveCoverImage(false);
+      setCoverImageFile(file); setRemoveCoverImage(false);
       const reader = new FileReader();
       reader.onload = () => setCoverImagePreview(reader.result as string);
       reader.readAsDataURL(file);
@@ -139,49 +243,91 @@ const AdminBlog = () => {
   };
 
   const removeCover = () => {
-    setCoverImageFile(null);
-    setCoverImagePreview(null);
-    setRemoveCoverImage(true);
+    setCoverImageFile(null); setCoverImagePreview(null); setRemoveCoverImage(true);
     if (fileInputRef.current) fileInputRef.current.value = "";
   };
 
-  // ─── Rich text commands ───
+  // ─── Editor commands ──────────────────────────────────────────────────────
   const execCmd = useCallback((cmd: string, value?: string) => {
     document.execCommand(cmd, false, value);
     editorRef.current?.focus();
   }, []);
+
+  const applyFont = useCallback((font: string) => {
+    setSelectedFont(font);
+    if (font) execCmd("fontName", font);
+    else {
+      // Remove font by clearing font-family on selection
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0) {
+        document.execCommand("removeFormat");
+      }
+    }
+  }, [execCmd]);
+
+  const applySize = useCallback((size: string) => {
+    setSelectedSize(size);
+    // Use fontSize + span workaround for pixel-accurate sizes
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    if (range.collapsed) return;
+    const span = document.createElement("span");
+    span.style.fontSize = `${size}px`;
+    range.surroundContents(span);
+    sel.removeAllRanges();
+    editorRef.current?.focus();
+  }, []);
+
+  const applyTextColor = useCallback((color: string) => {
+    setTextColor(color);
+    execCmd("foreColor", color);
+  }, [execCmd]);
+
+  const applyHighlight = useCallback((color: string) => {
+    setHighlightColor(color);
+    if (color === "transparent") {
+      execCmd("removeFormat");
+    } else {
+      execCmd("hiliteColor", color);
+    }
+  }, [execCmd]);
 
   const insertLink = useCallback(() => {
     const url = prompt("Enter URL:");
     if (url) execCmd("createLink", url);
   }, [execCmd]);
 
-  // ─── Submit handler ───
+  const insertInlineCode = useCallback(() => {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0) return;
+    const range = sel.getRangeAt(0);
+    if (range.collapsed) return;
+    const code = document.createElement("code");
+    code.style.cssText = "font-family:monospace;background:#f1f5f9;border-radius:3px;padding:1px 4px;font-size:0.9em;";
+    range.surroundContents(code);
+    sel.removeAllRanges();
+    editorRef.current?.focus();
+  }, []);
+
+  // ─── Submit ───────────────────────────────────────────────────────────────
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim() || !authorName.trim()) {
       toast({ title: "Error", description: "Title and author name are required", variant: "destructive" });
       return;
     }
-
     const content = editorRef.current?.innerHTML || "";
     if (!content.trim() || content === "<br>") {
       toast({ title: "Error", description: "Blog content is required", variant: "destructive" });
       return;
     }
-
     setIsSubmitting(true);
-
     const formData = new FormData();
-    formData.append("title", title);
-    formData.append("authorName", authorName);
-    formData.append("excerpt", excerpt);
-    formData.append("content", content);
+    formData.append("title", title); formData.append("authorName", authorName);
+    formData.append("excerpt", excerpt); formData.append("content", content);
     formData.append("isPublished", String(isPublished));
-    if (coverImageFile) {
-      formData.append("coverImage", coverImageFile);
-    }
-
+    if (coverImageFile) formData.append("coverImage", coverImageFile);
     try {
       let res: Response;
       if (editingPost) {
@@ -189,12 +335,9 @@ const AdminBlog = () => {
       } else {
         res = await apiFetch("/blog", { method: "POST", body: formData });
       }
-
       if (res.ok) {
         toast({ title: editingPost ? "Blog post updated" : "Blog post created" });
-        setDialogOpen(false);
-        resetForm();
-        loadPosts();
+        setDialogOpen(false); resetForm(); loadPosts();
       } else {
         const d = await res.json();
         toast({ title: "Error", description: d.message || "Failed to save", variant: "destructive" });
@@ -210,10 +353,7 @@ const AdminBlog = () => {
     if (!confirm(`Delete "${post.title}"? This cannot be undone.`)) return;
     try {
       const res = await apiFetch(`/blog/${post.id}`, { method: "DELETE" });
-      if (res.ok) {
-        toast({ title: "Blog post deleted" });
-        loadPosts();
-      }
+      if (res.ok) { toast({ title: "Blog post deleted" }); loadPosts(); }
     } catch {
       toast({ title: "Error", description: "Failed to delete", variant: "destructive" });
     }
@@ -224,10 +364,7 @@ const AdminBlog = () => {
     formData.append("isPublished", String(!post.isPublished));
     try {
       const res = await apiFetch(`/blog/${post.id}`, { method: "PATCH", body: formData });
-      if (res.ok) {
-        toast({ title: post.isPublished ? "Post unpublished" : "Post published" });
-        loadPosts();
-      }
+      if (res.ok) { toast({ title: post.isPublished ? "Post unpublished" : "Post published" }); loadPosts(); }
     } catch {
       toast({ title: "Error", description: "Failed to update", variant: "destructive" });
     }
@@ -236,6 +373,7 @@ const AdminBlog = () => {
   const formatDate = (dateStr: string) =>
     new Date(dateStr).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
 
+  // ─── Render ───────────────────────────────────────────────────────────────
   return (
     <AdminLayout>
       <div className="space-y-6">
@@ -254,7 +392,7 @@ const AdminBlog = () => {
 
         {/* Create/Edit Dialog */}
         <Dialog open={dialogOpen} onOpenChange={(open) => { if (!open) { setDialogOpen(false); resetForm(); } else setDialogOpen(true); }}>
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogContent className="max-w-5xl max-h-[92vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>{editingPost ? "Edit Blog Post" : "Create New Blog Post"}</DialogTitle>
             </DialogHeader>
@@ -263,21 +401,11 @@ const AdminBlog = () => {
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium mb-1.5">Title *</label>
-                  <Input
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    placeholder="Your blog post title"
-                    required
-                  />
+                  <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Your blog post title" required />
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-1.5">Author Name *</label>
-                  <Input
-                    value={authorName}
-                    onChange={(e) => setAuthorName(e.target.value)}
-                    placeholder="Author name"
-                    required
-                  />
+                  <Input value={authorName} onChange={(e) => setAuthorName(e.target.value)} placeholder="Author name" required />
                 </div>
               </div>
 
@@ -301,11 +429,7 @@ const AdminBlog = () => {
                 <div className="flex items-start gap-4">
                   {coverImagePreview ? (
                     <div className="relative group">
-                      <img
-                        src={coverImagePreview}
-                        alt="Cover preview"
-                        className="w-32 h-20 object-cover rounded-lg border border-border"
-                      />
+                      <img src={coverImagePreview} alt="Cover preview" className="w-32 h-20 object-cover rounded-lg border border-border" />
                       <button
                         type="button"
                         onClick={removeCover}
@@ -316,20 +440,8 @@ const AdminBlog = () => {
                     </div>
                   ) : null}
                   <div>
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept="image/jpeg,image/png,image/webp,image/gif"
-                      onChange={handleImageChange}
-                      className="hidden"
-                      id="cover-image-input"
-                    />
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => fileInputRef.current?.click()}
-                    >
+                    <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp,image/gif" onChange={handleImageChange} className="hidden" id="cover-image-input" />
+                    <Button type="button" variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
                       <ImageIcon className="h-4 w-4 mr-1.5" />
                       {coverImagePreview ? "Change Image" : "Upload Image"}
                     </Button>
@@ -338,53 +450,174 @@ const AdminBlog = () => {
                 </div>
               </div>
 
-              {/* Rich Text Editor */}
+              {/* ─── Rich Text Editor ─── */}
               <div>
                 <label className="block text-sm font-medium mb-1.5">Content *</label>
-                {/* Toolbar */}
+
+                {/* ── Toolbar ── */}
                 <div className="flex flex-wrap items-center gap-0.5 p-2 bg-muted/40 border border-border border-b-0 rounded-t-lg">
-                  <ToolbarButton onClick={() => execCmd("bold")} title="Bold">
-                    <Bold className="h-4 w-4" />
+
+                  {/* Row 1: Font & Size */}
+                  {/* Font family */}
+                  <select
+                    value={selectedFont}
+                    onChange={(e) => applyFont(e.target.value)}
+                    title="Font family"
+                    className="h-7 text-xs rounded border border-border bg-background text-foreground px-1 cursor-pointer hover:bg-muted transition-colors"
+                    style={{ maxWidth: 120 }}
+                  >
+                    {FONTS.map((f) => (
+                      <option key={f.value} value={f.value} style={{ fontFamily: f.value || undefined }}>
+                        {f.label}
+                      </option>
+                    ))}
+                  </select>
+
+                  {/* Font size */}
+                  <select
+                    value={selectedSize}
+                    onChange={(e) => applySize(e.target.value)}
+                    title="Font size"
+                    className="h-7 text-xs rounded border border-border bg-background text-foreground px-1 cursor-pointer hover:bg-muted transition-colors w-14 ml-1"
+                  >
+                    {FONT_SIZES.map((s) => (
+                      <option key={s} value={s}>{s}px</option>
+                    ))}
+                  </select>
+
+                  <Divider />
+
+                  {/* Headings */}
+                  <ToolbarButton onClick={() => execCmd("formatBlock", "h1")} title="Heading 1">
+                    <Heading1 className="h-4 w-4" />
                   </ToolbarButton>
-                  <ToolbarButton onClick={() => execCmd("italic")} title="Italic">
-                    <Italic className="h-4 w-4" />
-                  </ToolbarButton>
-                  <div className="w-px h-5 bg-border mx-1" />
                   <ToolbarButton onClick={() => execCmd("formatBlock", "h2")} title="Heading 2">
                     <Heading2 className="h-4 w-4" />
                   </ToolbarButton>
                   <ToolbarButton onClick={() => execCmd("formatBlock", "h3")} title="Heading 3">
                     <Heading3 className="h-4 w-4" />
                   </ToolbarButton>
+                  <ToolbarButton onClick={() => execCmd("formatBlock", "h4")} title="Heading 4">
+                    <Heading4 className="h-4 w-4" />
+                  </ToolbarButton>
                   <ToolbarButton onClick={() => execCmd("formatBlock", "p")} title="Paragraph">
                     <Type className="h-4 w-4" />
                   </ToolbarButton>
-                  <div className="w-px h-5 bg-border mx-1" />
+
+                  <Divider />
+
+                  {/* Basic formatting */}
+                  <ToolbarButton onClick={() => execCmd("bold")} title="Bold (Ctrl+B)">
+                    <Bold className="h-4 w-4" />
+                  </ToolbarButton>
+                  <ToolbarButton onClick={() => execCmd("italic")} title="Italic (Ctrl+I)">
+                    <Italic className="h-4 w-4" />
+                  </ToolbarButton>
+                  <ToolbarButton onClick={() => execCmd("underline")} title="Underline (Ctrl+U)">
+                    <Underline className="h-4 w-4" />
+                  </ToolbarButton>
+                  <ToolbarButton onClick={() => execCmd("strikeThrough")} title="Strikethrough">
+                    <Strikethrough className="h-4 w-4" />
+                  </ToolbarButton>
+                  <ToolbarButton onClick={() => execCmd("subscript")} title="Subscript">
+                    <Subscript className="h-4 w-4" />
+                  </ToolbarButton>
+                  <ToolbarButton onClick={() => execCmd("superscript")} title="Superscript">
+                    <Superscript className="h-4 w-4" />
+                  </ToolbarButton>
+
+                  <Divider />
+
+                  {/* Colour pickers */}
+                  <div className="flex items-center gap-1">
+                    {/* Text colour */}
+                    <div className="relative group">
+                      <ColorPicker
+                        colors={TEXT_COLORS}
+                        selectedColor={textColor}
+                        onSelect={applyTextColor}
+                        label="Text color"
+                      />
+                      <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[9px] text-muted-foreground whitespace-nowrap pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">Text</span>
+                    </div>
+                    {/* Highlight */}
+                    <div className="relative group">
+                      <ColorPicker
+                        colors={HIGHLIGHT_COLORS}
+                        selectedColor={highlightColor}
+                        onSelect={applyHighlight}
+                        label="Highlight color"
+                      />
+                      <span className="absolute -bottom-5 left-1/2 -translate-x-1/2 text-[9px] text-muted-foreground whitespace-nowrap pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity">Highlight</span>
+                    </div>
+                  </div>
+
+                  <Divider />
+
+                  {/* Alignment */}
+                  <ToolbarButton onClick={() => execCmd("justifyLeft")} title="Align Left">
+                    <AlignLeft className="h-4 w-4" />
+                  </ToolbarButton>
+                  <ToolbarButton onClick={() => execCmd("justifyCenter")} title="Align Center">
+                    <AlignCenter className="h-4 w-4" />
+                  </ToolbarButton>
+                  <ToolbarButton onClick={() => execCmd("justifyRight")} title="Align Right">
+                    <AlignRight className="h-4 w-4" />
+                  </ToolbarButton>
+                  <ToolbarButton onClick={() => execCmd("justifyFull")} title="Justify">
+                    <AlignJustify className="h-4 w-4" />
+                  </ToolbarButton>
+
+                  <Divider />
+
+                  {/* Lists */}
                   <ToolbarButton onClick={() => execCmd("insertUnorderedList")} title="Bullet List">
                     <List className="h-4 w-4" />
                   </ToolbarButton>
                   <ToolbarButton onClick={() => execCmd("insertOrderedList")} title="Numbered List">
                     <ListOrdered className="h-4 w-4" />
                   </ToolbarButton>
+                  <ToolbarButton onClick={() => execCmd("indent")} title="Indent">
+                    <Indent className="h-4 w-4" />
+                  </ToolbarButton>
+                  <ToolbarButton onClick={() => execCmd("outdent")} title="Outdent">
+                    <Outdent className="h-4 w-4" />
+                  </ToolbarButton>
+
+                  <Divider />
+
+                  {/* Extras */}
                   <ToolbarButton onClick={() => execCmd("formatBlock", "blockquote")} title="Blockquote">
                     <Quote className="h-4 w-4" />
                   </ToolbarButton>
-                  <div className="w-px h-5 bg-border mx-1" />
+                  <ToolbarButton onClick={insertInlineCode} title="Inline Code">
+                    <Code className="h-4 w-4" />
+                  </ToolbarButton>
                   <ToolbarButton onClick={insertLink} title="Insert Link">
                     <LinkIcon className="h-4 w-4" />
                   </ToolbarButton>
                   <ToolbarButton onClick={() => execCmd("insertHorizontalRule")} title="Horizontal Rule">
                     <Minus className="h-4 w-4" />
                   </ToolbarButton>
+                  <ToolbarButton onClick={() => execCmd("removeFormat")} title="Clear Formatting">
+                    <RemoveFormatting className="h-4 w-4" />
+                  </ToolbarButton>
                 </div>
+
                 {/* Editor area */}
                 <div
                   ref={editorRef}
                   contentEditable
-                  className="min-h-[300px] max-h-[500px] overflow-y-auto p-4 border border-border rounded-b-lg bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring blog-content text-sm"
-                  style={{ lineHeight: "1.7" }}
+                  suppressContentEditableWarning
+                  className="min-h-[340px] max-h-[520px] overflow-y-auto p-4 border border-border rounded-b-lg bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-ring blog-content text-sm"
+                  style={{ lineHeight: "1.8" }}
                   data-placeholder="Start writing your blog post..."
                 />
+
+                {/* Hint */}
+                <p className="text-xs text-muted-foreground mt-1.5">
+                  Tip: Select text first, then apply font, size, or colour. Use Ctrl+B / Ctrl+I / Ctrl+U for quick formatting.
+                </p>
               </div>
 
               {/* Publish toggle + Submit */}
@@ -433,21 +666,15 @@ const AdminBlog = () => {
               <Card key={post.id} className="overflow-hidden hover:shadow-md transition-shadow">
                 <CardContent className="p-0">
                   <div className="flex items-stretch">
-                    {/* Thumbnail */}
                     {post.coverImage ? (
                       <div className="w-28 md:w-36 flex-shrink-0">
-                        <img
-                          src={`${API_BASE_URL}/uploads/blog/${post.coverImage}`}
-                          alt=""
-                          className="w-full h-full object-cover"
-                        />
+                        <img src={`${API_BASE_URL}/uploads/blog/${post.coverImage}`} alt="" className="w-full h-full object-cover" />
                       </div>
                     ) : (
                       <div className="w-28 md:w-36 flex-shrink-0 bg-muted/30 flex items-center justify-center">
                         <FileText className="h-8 w-8 text-muted-foreground/30" />
                       </div>
                     )}
-                    {/* Content */}
                     <div className="flex-1 p-4 flex flex-col justify-between min-w-0">
                       <div>
                         <div className="flex items-start justify-between gap-3">
@@ -457,13 +684,10 @@ const AdminBlog = () => {
                               by {post.authorName} · {formatDate(post.createdAt)}
                             </p>
                           </div>
-                          <Badge
-                            className={
-                              post.isPublished
-                                ? "bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300 flex-shrink-0"
-                                : "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300 flex-shrink-0"
-                            }
-                          >
+                          <Badge className={post.isPublished
+                            ? "bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300 flex-shrink-0"
+                            : "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/50 dark:text-yellow-300 flex-shrink-0"
+                          }>
                             {post.isPublished ? "Published" : "Draft"}
                           </Badge>
                         </div>
@@ -475,11 +699,7 @@ const AdminBlog = () => {
                         <Button variant="outline" size="sm" onClick={() => openEdit(post)}>
                           <Edit className="h-3.5 w-3.5 mr-1" /> Edit
                         </Button>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => togglePublish(post)}
-                        >
+                        <Button variant="outline" size="sm" onClick={() => togglePublish(post)}>
                           {post.isPublished ? (
                             <><EyeOff className="h-3.5 w-3.5 mr-1" /> Unpublish</>
                           ) : (
@@ -487,8 +707,7 @@ const AdminBlog = () => {
                           )}
                         </Button>
                         <Button
-                          variant="ghost"
-                          size="sm"
+                          variant="ghost" size="sm"
                           onClick={() => handleDelete(post)}
                           className="text-red-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30"
                         >

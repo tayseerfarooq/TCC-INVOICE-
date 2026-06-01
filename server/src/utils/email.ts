@@ -4,10 +4,14 @@ import { env } from '../config/env';
 const transporter = nodemailer.createTransport({
     host: env.EMAIL_HOST,
     port: env.EMAIL_PORT,
-    secure: false, // TLS
+    secure: false,       // false = STARTTLS (required by Office365 on port 587)
+    requireTLS: true,   // force STARTTLS upgrade (Outlook/Office365 needs this)
     auth: {
         user: env.EMAIL_USER,
         pass: env.EMAIL_PASS,
+    },
+    tls: {
+        ciphers: 'SSLv3',  // compatibility fix for some Office365 tenants
     },
 });
 

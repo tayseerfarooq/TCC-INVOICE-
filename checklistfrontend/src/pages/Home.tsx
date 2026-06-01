@@ -69,8 +69,8 @@ const Home = () => {
             }, duration / steps);
           };
           animateCounter("startups", 700);
-          animateCounter("clients", 2000);
-          animateCounter("departments", 50);
+          animateCounter("clients", 1000);
+          animateCounter("departments", 100);
         }
       },
       { threshold: 0.3 }

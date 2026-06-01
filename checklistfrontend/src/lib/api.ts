@@ -1,7 +1,7 @@
 // Centralized API configuration for The Checklist Co.
 // Points to the new Express backend (replaces Django at 127.0.0.1:9000)
 
-const API_BASE_URL = "http://localhost:3000/api";
+const API_BASE_URL = "/api";
 
 // ─── Auth helpers ───
 
