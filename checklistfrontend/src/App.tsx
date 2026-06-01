@@ -14,6 +14,8 @@ import ClientTimeline from "./pages/ClientTimeline";
 import ClientDocuments from "./pages/ClientDocuments";
 import ClientBilling from "./pages/ClientBilling";
 import Admin from "./pages/Admin";
+import Blog from "./pages/Blog";
+import BlogPostPage from "./pages/BlogPost";
 import NotFound from "./pages/NotFound";
 import { ThemeProvider } from "./components/ThemeProvider";
 import ScrollToTop from "./components/ScrollToTop";
@@ -26,6 +28,7 @@ import AdminServices from "./pages/AdminServices";
 import AdminDocuments from "./pages/AdminDocuments";
 import AdminInvoices from "./pages/AdminInvoices";
 import AdminAuditLogs from "./pages/AdminAuditLogs";
+import AdminBlog from "./pages/AdminBlog";
 
 
 
@@ -44,6 +47,8 @@ const App = () => (
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/client-portal" element={<ClientPortal />} />
             <Route path="/client-login" element={<ClientLogin />} />
             <Route path="/client-dashboard" element={<ClientDashboardNew />} />
@@ -60,6 +65,7 @@ const App = () => (
             <Route path="/admin/documents" element={<AdminDocuments />} />
             <Route path="/admin/invoices" element={<AdminInvoices />} />
             <Route path="/admin/audit-logs" element={<AdminAuditLogs />} />
+            <Route path="/admin/blog" element={<AdminBlog />} />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
 

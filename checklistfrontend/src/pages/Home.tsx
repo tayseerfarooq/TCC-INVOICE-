@@ -14,8 +14,8 @@ const Home = () => {
 
   const stats = [
     { value: 700, suffix: "+", label: "Successful Startups", key: "startups", icon: TrendingUp },
-    { value: 2000, suffix: "+", label: "Client Advisories", key: "clients", icon: Users },
-    { value: 50, suffix: "+", label: "Departments Served", key: "departments", icon: Building2 },
+    { value: 1000, suffix: "+", label: "Licences Procured", key: "clients", icon: Users },
+    { value: 100, suffix: "+", label: "Departments Served", key: "departments", icon: Building2 },
     { value: "PAN India", suffix: "", label: "Coverage", key: "coverage", icon: Target },
   ];
 
@@ -136,9 +136,9 @@ const Home = () => {
             {/* Right: Visual Image */}
             <div className="animate-slide-in-right flex items-center justify-center lg:justify-end" style={{ animationDelay: '0.2s' }}>
               <div className="relative w-full max-w-[640px]">
-                <img 
-                  src="/TCC.png" 
-                  alt="The Checklist Co." 
+                <img
+                  src="/TCC.png"
+                  alt="The Checklist Co."
                   className="w-full h-auto object-contain rounded-3xl drop-shadow-2xl hover:scale-[1.01] transition-transform duration-500"
                 />
 

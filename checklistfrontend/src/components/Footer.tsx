@@ -58,7 +58,7 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="h-4 w-4 mt-0.5 text-accent" />
-                <span className="text-sm text-primary-foreground/70 dark:text-slate-400">css@thechecklistco.in</span>
+                <a href="mailto:marketing@thechecklistco.in" className="text-sm text-primary-foreground/70 dark:text-slate-400 hover:text-white transition-colors">marketing@thechecklistco.in</a>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 mt-0.5 text-accent" />

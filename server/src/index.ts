@@ -14,6 +14,8 @@ import documentsRoutes from './modules/documents/documents.routes';
 import billingRoutes from './modules/billing/billing.routes';
 import auditRoutes from './modules/audit/audit.routes';
 import contactRoutes from './modules/contact/contact.routes';
+import blogRoutes from './modules/blog/blog.routes';
+import path from 'path';
 
 const app = express();
 
@@ -61,6 +63,10 @@ app.use('/api/documents', documentsRoutes);
 app.use('/api/invoices', billingRoutes);
 app.use('/api/audit-logs', auditRoutes);
 app.use('/api/contact', contactRoutes);
+app.use('/api/blog', blogRoutes);
+
+// ─── Static file serving for blog uploads ───
+app.use('/api/uploads/blog', express.static(path.join(env.UPLOAD_DIR, 'blog')));
 
 // ─── 404 Handler ───
 app.use((_req, res) => {

@@ -35,6 +35,7 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
         { path: "/admin/documents", label: "Documents", icon: FolderOpen },
         { path: "/admin/invoices", label: "Invoices", icon: CreditCard },
         { path: "/admin/audit-logs", label: "Audit Logs", icon: ScrollText },
+        { path: "/admin/blog", label: "Blog", icon: FileText },
     ];
 
     const handleLogout = async () => {
