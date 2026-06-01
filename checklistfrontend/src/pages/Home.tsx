@@ -145,30 +145,14 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Right: Visual card */}
-            <div className="animate-slide-in-right relative" style={{ animationDelay: '0.2s' }}>
-              <div className="relative">
-                {/* Main card */}
-                <div className="bg-card border border-border rounded-3xl p-10 shadow-xl">
-                  <div className="flex items-center gap-4 mb-8">
-                    <div className="w-12 h-12 bg-accent/10 rounded-2xl flex items-center justify-center">
-                      <Building2 className="h-6 w-6 text-accent" />
-                    </div>
-                    <div>
-                      <p className="font-semibold text-foreground">Excellence in Compliance</p>
-                      <p className="text-sm text-muted-foreground">Guiding continuous growth</p>
-                    </div>
-                  </div>
-
-                  {/* TCC Image */}
-                  <div className="overflow-hidden rounded-2xl border border-border/80 bg-muted/40 dark:bg-muted/20 flex items-center justify-center p-1 shadow-inner group">
-                    <img 
-                      src="/TCC.png" 
-                      alt="The Checklist Co. Excellence in Compliance" 
-                      className="w-full h-auto object-cover rounded-xl transition-all duration-500 group-hover:scale-[1.02]"
-                    />
-                  </div>
-                </div>
+            {/* Right: Visual Image */}
+            <div className="animate-slide-in-right flex items-center justify-center lg:justify-end" style={{ animationDelay: '0.2s' }}>
+              <div className="relative w-full max-w-[500px]">
+                <img 
+                  src="/TCC.png" 
+                  alt="The Checklist Co." 
+                  className="w-full h-auto object-contain rounded-3xl drop-shadow-2xl hover:scale-[1.01] transition-transform duration-500"
+                />
 
                 {/* Floating badge */}
                 <div className="absolute -bottom-5 -left-5 bg-card border border-border rounded-2xl px-5 py-4 shadow-lg flex items-center gap-3">
@@ -182,7 +166,7 @@ const Home = () => {
                 </div>
 
                 {/* Decorative accent circle */}
-                <div className="absolute -top-6 -right-6 w-24 h-24 bg-accent/10 rounded-full blur-xl" />
+                <div className="absolute -top-6 -right-6 w-24 h-24 bg-accent/10 rounded-full blur-xl -z-10" />
               </div>
             </div>
           </div>
