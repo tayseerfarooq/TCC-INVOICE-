@@ -95,7 +95,7 @@ const Home = () => {
           <div className="grid lg:grid-cols-2 gap-16 items-center">
 
             {/* Left: Text Content */}
-            <div className="space-y-8">
+            <div className="space-y-6">
               {/* Headline */}
               <div className="animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
                 <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.05] tracking-tight">
@@ -130,18 +130,6 @@ const Home = () => {
                     Explore Services
                   </Button>
                 </Link>
-              </div>
-
-              {/* Small social proof */}
-              <div className="flex items-center gap-6 pt-2 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-5 w-5 text-accent" />
-                  <span className="text-sm text-muted-foreground font-medium">PAN India Coverage</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-5 w-5 text-accent" />
-                  <span className="text-sm text-muted-foreground font-medium">700+ Startups Served</span>
-                </div>
               </div>
             </div>
 
