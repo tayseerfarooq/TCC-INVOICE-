@@ -160,19 +160,13 @@ const Home = () => {
                     </div>
                   </div>
 
-                  {/* Stats grid inside card */}
-                  <div className="grid grid-cols-2 gap-4">
-                    {[
-                      { num: "700+", label: "Startups" },
-                      { num: "2000+", label: "Advisories" },
-                      { num: "100%", label: "Compliance" },
-                      { num: "PAN India", label: "Coverage" },
-                    ].map((item, i) => (
-                      <div key={i} className="bg-muted/50 dark:bg-muted/30 rounded-2xl p-5">
-                        <p className="text-2xl font-bold text-foreground">{item.num}</p>
-                        <p className="text-sm text-muted-foreground mt-1">{item.label}</p>
-                      </div>
-                    ))}
+                  {/* TCC Image */}
+                  <div className="overflow-hidden rounded-2xl border border-border/80 bg-muted/40 dark:bg-muted/20 flex items-center justify-center p-1 shadow-inner group">
+                    <img 
+                      src="/TCC.png" 
+                      alt="The Checklist Co. Excellence in Compliance" 
+                      className="w-full h-auto object-cover rounded-xl transition-all duration-500 group-hover:scale-[1.02]"
+                    />
                   </div>
                 </div>
 
