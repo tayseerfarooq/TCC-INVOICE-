@@ -166,7 +166,7 @@ const Contact = () => {
   const contactInfo = [
     { icon: Phone, title: "Phone", value: "+91 70222 80402", href: "tel:+917022280402" },
     { icon: Mail, title: "Write to us", value: "marketing@thechecklistco.in", href: "mailto:marketing@thechecklistco.in" },
-    { icon: MapPin, title: "Location", value: "R.T Nagar, Bengaluru" },
+    { icon: MapPin, title: "Location", value: "R.T Nagar, Bengaluru", href: "https://www.google.com/maps/search/?api=1&query=13.022657181467864,77.5927136144676" },
     { icon: Clock, title: "Hours", value: "Mon–Sat: 9AM–8PM" },
   ];
 
@@ -234,7 +234,14 @@ const Contact = () => {
                           <div>
                             <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider">{item.title}</p>
                             {item.href ? (
-                              <a href={item.href} className="text-sm font-semibold text-foreground hover:text-accent transition-colors">{item.value}</a>
+                              <a
+                                href={item.href}
+                                target={item.href.startsWith("http") ? "_blank" : undefined}
+                                rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                                className="text-sm font-semibold text-foreground hover:text-accent transition-colors"
+                              >
+                                {item.value}
+                              </a>
                             ) : (
                               <p className="text-sm font-semibold text-foreground">{item.value}</p>
                             )}
@@ -420,10 +427,10 @@ const Contact = () => {
 
             {/* ── MAP + HOURS ── */}
             <div className="space-y-6">
-              <div className="rounded-2xl h-[400px] overflow-hidden border border-border shadow-lg">
+              <div className="rounded-2xl h-[400px] overflow-hidden border border-border shadow-lg relative group">
                 <iframe
                   title="The Checklist Co. Location"
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3890.298869918205!2d77.6387!3d13.0267!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae17b7e34d77b5%3A0x9f7a55bff1ebda3b!2sH.B.R%20Layout%2C%20Bengaluru%2C%20India!5e0!3m2!1sen!2sin!4v1696528000000!5m2!1sen!2sin"
+                  src="https://maps.google.com/maps?q=13.022657181467864,77.5927136144676+(The+Checklist+Co.)&z=17&ie=UTF8&iwloc=&output=embed"
                   width="100%"
                   height="400"
                   style={{ border: 0 }}
@@ -431,6 +438,17 @@ const Contact = () => {
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
+                <div className="absolute bottom-4 right-4 z-10">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=13.022657181467864,77.5927136144676"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-card border border-border text-foreground text-xs font-semibold shadow-xl hover:bg-muted transition-all duration-200 hover:-translate-y-0.5"
+                  >
+                    <MapPin className="h-4 w-4 text-accent" />
+                    Open in Google Maps
+                  </a>
+                </div>
               </div>
 
               {/* Business Hours */}
