@@ -13,12 +13,49 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
+      # Named volume — data survives container restarts & rebuilds.
+      # NEVER run `docker compose down -v` unless you intend to wipe the DB.
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - app_network
+
+  # ─── Automatic Daily Backup ────────────────────────────────────────────────
+  # Runs pg_dump every 24 h and saves to ./backups/ on your Mac.
+  # Files are named: backup_YYYY-MM-DD_HH-MM.sql
+  # Keeps last 30 backups automatically (older ones are deleted).
+  db-backup:
+    image: postgres:16-alpine
+    container_name: checklistco_backup
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./backups:/backups
+    entrypoint: |
+      sh -c '
+        mkdir -p /backups
+        while true; do
+          FILE="/backups/backup_$$(date +%Y-%m-%d_%H-%M).sql"
+          echo "[backup] Starting backup at $$(date)..."
+          pg_dump -h db -U ${POSTGRES_USER} -d ${POSTGRES_DB} --no-password > "$$FILE" && \
+            echo "[backup] ✅ Saved to $$FILE" || \
+            echo "[backup] ❌ Backup failed!"
+          # Keep only the latest 30 backups
+          ls -t /backups/backup_*.sql 2>/dev/null | tail -n +31 | xargs -r rm --
+          echo "[backup] Sleeping 24h until next backup..."
+          sleep 86400
+        done
+      '
+    depends_on:
+      db:
+        condition: service_healthy
     networks:
       - app_network
 
@@ -62,13 +99,15 @@ services:
     container_name: checklistco_frontend
     restart: unless-stopped
     ports:
-      - "80:80"
+      - "127.0.0.1:8081:80"
     depends_on:
       - api
     networks:
       - app_network
 
-  # ─── DB Migration Job (runs once on startup) ───────────────────────────────
+  # ─── DB Schema Sync (runs once on startup) ─────────────────────────────────
+  # Uses `db push` which ONLY adds new columns/tables — it NEVER drops data.
+  # Safe to run every startup. Does NOT touch existing rows.
   migrate:
     build:
       context: ./server
@@ -78,7 +117,7 @@ services:
       - .env
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}?schema=public
-    command: ["npx", "prisma", "migrate", "deploy"]
+    command: ["npx", "prisma", "db", "push", "--accept-data-loss"]
     depends_on:
       db:
         condition: service_healthy

@@ -12,11 +12,14 @@ import { env } from '../../config/env';
 const router = Router();
 
 // ─── Cookie helpers ───
-const IS_PROD = env.NODE_ENV === 'production';
+// Secure flag is derived from FRONTEND_URL — only set when served over HTTPS.
+// NODE_ENV=production with HTTP (e.g. Docker behind non-SSL nginx) must NOT use Secure,
+// otherwise browsers refuse to send the cookie back.
+const COOKIE_SECURE = env.FRONTEND_URL.split(',')[0].trim().startsWith('https://');
 
 const ACCESS_COOKIE_OPTS = {
     httpOnly: true,                          // JS cannot read this
-    secure: IS_PROD,                         // HTTPS-only in production
+    secure: COOKIE_SECURE,                   // only true when served over HTTPS
     sameSite: 'strict' as const,             // No cross-site sending
     maxAge: 15 * 60 * 1000,                  // 15 minutes in ms
     path: '/',
@@ -24,7 +27,7 @@ const ACCESS_COOKIE_OPTS = {
 
 const REFRESH_COOKIE_OPTS = {
     httpOnly: true,
-    secure: IS_PROD,
+    secure: COOKIE_SECURE,
     sameSite: 'strict' as const,
     maxAge: 7 * 24 * 60 * 60 * 1000,        // 7 days in ms
     path: '/api/auth',                       // Scoped — only sent to token endpoints
