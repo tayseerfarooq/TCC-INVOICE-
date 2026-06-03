@@ -1,20 +1,24 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Layout from "@/components/Layout";
+import { getUserInfo } from "@/lib/api";
 
 const ClientPortal = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Check if user is already logged in
-    const token = localStorage.getItem("client_token");
-    const referenceId = localStorage.getItem("client_reference_id");
-    
-    if (token && referenceId) {
-      // User is already logged in, redirect to dashboard
-      navigate("/client-dashboard");
+    // Check if user info exists (HttpOnly cookie handles actual auth)
+    const userInfo = getUserInfo();
+
+    if (userInfo) {
+      // User has a session — redirect based on role
+      if (userInfo.role === "ADMIN") {
+        navigate("/admin");
+      } else {
+        navigate("/client-dashboard");
+      }
     } else {
-      // User is not logged in, redirect to login page
+      // No session — go to login
       navigate("/client-login");
     }
   }, [navigate]);
@@ -24,7 +28,7 @@ const ClientPortal = () => {
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-accent mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Redirecting to client portal...</p>
+          <p className="text-muted-foreground">Redirecting...</p>
         </div>
       </div>
     </Layout>

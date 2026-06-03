@@ -11,7 +11,7 @@ const transporter = nodemailer.createTransport({
         pass: env.EMAIL_PASS,
     },
     tls: {
-        ciphers: 'SSLv3',  // compatibility fix for some Office365 tenants
+        rejectUnauthorized: true,  // Enforce valid TLS certificate on the mail server
     },
 });
 

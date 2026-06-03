@@ -3,6 +3,7 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
+import cookieParser from 'cookie-parser';
 import { env } from './config/env';
 import { errorHandler } from './middleware/errorHandler';
 
@@ -18,6 +19,9 @@ import blogRoutes from './modules/blog/blog.routes';
 import path from 'path';
 
 const app = express();
+
+// ─── Trust proxy (nginx sits in front — needed for correct rate-limit IP detection) ───
+app.set('trust proxy', 1);
 
 // ─── Security ───
 app.use(helmet());
@@ -44,6 +48,9 @@ app.use(generalLimiter);
 // ─── Body Parsing ───
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
+
+// ─── Cookie Parser (needed for HttpOnly auth cookies) ───
+app.use(cookieParser());
 
 // ─── Health Check ───
 app.get('/api/health', (_req, res) => {

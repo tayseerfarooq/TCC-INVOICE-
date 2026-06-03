@@ -4,6 +4,12 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
+    // ─── Safety guard: never seed in production ───
+    if (process.env.NODE_ENV === 'production') {
+        console.error('❌ Seeding is disabled in production. Aborting.');
+        process.exit(1);
+    }
+
     console.log('🌱 Seeding database...');
 
     // Create admin user

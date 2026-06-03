@@ -17,7 +17,7 @@ import { Scale, Lock, Shield, CheckCircle2 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import Layout from "@/components/Layout";
-import { API_BASE_URL, setTokens, setUserInfo } from "@/lib/api";
+import { API_BASE_URL, setUserInfo } from "@/lib/api";
 
 const ClientLogin = () => {
   const { toast } = useToast();
@@ -35,6 +35,7 @@ const ClientLogin = () => {
       const res = await fetch(`${API_BASE_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include",   // Needed to accept HttpOnly Set-Cookie from server
         body: JSON.stringify({ email, password }),
       });
 
@@ -49,8 +50,7 @@ const ClientLogin = () => {
         return;
       }
 
-      // Save JWT tokens and user info
-      setTokens(data.data.accessToken, data.data.refreshToken);
+      // Save user info for UI (tokens are in HttpOnly cookies — JS can't read them)
       setUserInfo(data.data.user);
 
       toast({

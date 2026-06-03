@@ -7,8 +7,38 @@ import { generateAccessToken, generateRefreshToken, verifyRefreshToken, TokenPay
 import { authMiddleware } from '../../middleware/auth';
 import { auditLog } from '../../middleware/audit';
 import { BadRequestError, UnauthorizedError } from '../../utils/errors';
+import { env } from '../../config/env';
 
 const router = Router();
+
+// ─── Cookie helpers ───
+const IS_PROD = env.NODE_ENV === 'production';
+
+const ACCESS_COOKIE_OPTS = {
+    httpOnly: true,                          // JS cannot read this
+    secure: IS_PROD,                         // HTTPS-only in production
+    sameSite: 'strict' as const,             // No cross-site sending
+    maxAge: 15 * 60 * 1000,                  // 15 minutes in ms
+    path: '/',
+};
+
+const REFRESH_COOKIE_OPTS = {
+    httpOnly: true,
+    secure: IS_PROD,
+    sameSite: 'strict' as const,
+    maxAge: 7 * 24 * 60 * 60 * 1000,        // 7 days in ms
+    path: '/api/auth',                       // Scoped — only sent to token endpoints
+};
+
+function setAuthCookies(res: Response, accessToken: string, refreshToken: string) {
+    res.cookie('access_token', accessToken, ACCESS_COOKIE_OPTS);
+    res.cookie('refresh_token', refreshToken, REFRESH_COOKIE_OPTS);
+}
+
+function clearAuthCookies(res: Response) {
+    res.clearCookie('access_token', { path: '/' });
+    res.clearCookie('refresh_token', { path: '/api/auth' });
+}
 
 // ─── Validation Schemas ───
 const loginSchema = z.object({
@@ -22,10 +52,6 @@ const registerSchema = z.object({
     name: z.string().min(1),
     role: z.enum(['ADMIN', 'CLIENT']).default('CLIENT'),
     clientId: z.string().uuid().optional(),
-});
-
-const refreshSchema = z.object({
-    refreshToken: z.string().min(1),
 });
 
 // ─── POST /api/auth/login ───
@@ -64,11 +90,13 @@ router.post('/login', auditLog('user.login'), async (req: Request, res: Response
         },
     });
 
+    // Set HttpOnly cookies — tokens never exposed to JavaScript
+    setAuthCookies(res, accessToken, refreshToken);
+
     res.json({
         success: true,
         data: {
-            accessToken,
-            refreshToken,
+            // Return user info only — NO tokens in the body
             user: {
                 id: user.id,
                 name: user.name,
@@ -117,13 +145,19 @@ router.post('/register', authMiddleware, auditLog('user.register'), async (req: 
 
 // ─── POST /api/auth/refresh ───
 router.post('/refresh', async (req: Request, res: Response) => {
-    const { refreshToken } = refreshSchema.parse(req.body);
+    // Accept from HttpOnly cookie (preferred) or body (backward compat)
+    const refreshToken = req.cookies?.refresh_token || req.body?.refreshToken;
+
+    if (!refreshToken) {
+        throw new UnauthorizedError('No refresh token provided');
+    }
 
     // Verify the JWT itself
     let payload: TokenPayload;
     try {
         payload = verifyRefreshToken(refreshToken);
     } catch {
+        clearAuthCookies(res);
         throw new UnauthorizedError('Invalid refresh token');
     }
 
@@ -138,12 +172,14 @@ router.post('/refresh', async (req: Request, res: Response) => {
     });
 
     if (!session) {
+        clearAuthCookies(res);
         throw new UnauthorizedError('Session expired or revoked');
     }
 
     // Re-fetch user to get current state
     const user = await prisma.user.findUnique({ where: { id: payload.userId } });
     if (!user || !user.isActive) {
+        clearAuthCookies(res);
         throw new UnauthorizedError('User is deactivated');
     }
 
@@ -171,12 +207,12 @@ router.post('/refresh', async (req: Request, res: Response) => {
         },
     });
 
+    // Set new HttpOnly cookies
+    setAuthCookies(res, newAccessToken, newRefreshToken);
+
     res.json({
         success: true,
-        data: {
-            accessToken: newAccessToken,
-            refreshToken: newRefreshToken,
-        },
+        data: { message: 'Tokens refreshed' },
     });
 });
 
@@ -186,6 +222,9 @@ router.post('/logout', authMiddleware, auditLog('user.logout'), async (req: Requ
     await prisma.session.deleteMany({
         where: { userId: req.user!.userId },
     });
+
+    // Clear auth cookies
+    clearAuthCookies(res);
 
     res.json({ success: true, message: 'Logged out' });
 });

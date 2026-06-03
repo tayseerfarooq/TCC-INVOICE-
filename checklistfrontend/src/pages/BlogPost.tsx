@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, Calendar, User, BookOpen } from "lucide-react";
+import DOMPurify from "dompurify";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/Layout";
 import { API_BASE_URL } from "@/lib/api";
@@ -145,10 +146,10 @@ const BlogPost = () => {
             </div>
           )}
 
-          {/* Content */}
+          {/* Content — sanitized with DOMPurify to prevent XSS */}
           <div
             className="blog-content"
-            dangerouslySetInnerHTML={{ __html: post.content }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(post.content) }}
           />
 
           {/* Bottom divider and back link */}

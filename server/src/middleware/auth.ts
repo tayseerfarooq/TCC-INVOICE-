@@ -12,13 +12,20 @@ declare global {
 }
 
 export function authMiddleware(req: Request, _res: Response, next: NextFunction): void {
-    const authHeader = req.headers.authorization;
+    // ── Try HttpOnly cookie first (preferred, XSS-safe) ──
+    let token: string | undefined = req.cookies?.access_token;
 
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-        throw new UnauthorizedError('Authentication required');
+    // ── Fall back to Authorization header (legacy / API clients) ──
+    if (!token) {
+        const authHeader = req.headers.authorization;
+        if (authHeader && authHeader.startsWith('Bearer ')) {
+            token = authHeader.split(' ')[1];
+        }
     }
 
-    const token = authHeader.split(' ')[1];
+    if (!token) {
+        throw new UnauthorizedError('Authentication required');
+    }
 
     try {
         const payload = verifyAccessToken(token);

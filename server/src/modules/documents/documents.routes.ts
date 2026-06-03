@@ -145,13 +145,20 @@ router.get('/:id/download', auditLog('document.download'), async (req: Request, 
 
     const filePath = path.join(UPLOAD_DIR, document.fileKey);
 
-    if (!fs.existsSync(filePath)) {
+    // ─── Path traversal guard: ensure resolved path stays within UPLOAD_DIR ───
+    const resolvedPath = path.resolve(filePath);
+    const resolvedUploadDir = path.resolve(UPLOAD_DIR);
+    if (!resolvedPath.startsWith(resolvedUploadDir + path.sep)) {
+        throw new ForbiddenError('Invalid file path');
+    }
+
+    if (!fs.existsSync(resolvedPath)) {
         throw new NotFoundError('File not found on disk');
     }
 
     res.setHeader('Content-Type', document.mimeType);
     res.setHeader('Content-Disposition', `attachment; filename="${document.fileName}"`);
-    res.sendFile(filePath);
+    res.sendFile(resolvedPath);
 });
 
 // ─── DELETE /api/documents/:id ─── (Admin only)
